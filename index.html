@@ -65,6 +65,33 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 #cardPanel{padding-bottom:9px}#penWidth{max-width:94px;font-size:12px;padding:9px 3px}
 #hint{min-height:36px}
 #resetImage{padding:1px 0;font-size:12px}
+#imagePrompt{margin-top:10px;border:1px solid #bfd4c8;border-radius:12px;background:#e9f1e9;font-size:14px}
+#imagePrompt summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:10px 12px;list-style:none;font-weight:700}
+#imagePrompt summary::-webkit-details-marker{display:none}
+#imagePrompt summary svg{color:var(--mint)}
+#imagePrompt summary::after{content:"+";font-size:20px;line-height:1;margin-left:auto;color:var(--mint)}
+#imagePrompt[open] summary::after{content:"−"}
+#imagePrompt summary:focus-visible,#imagePrompt textarea:focus-visible{outline:3px solid #a85300;outline-offset:2px;border-radius:10px}
+#imagePrompt :focus-visible{outline-color:#a85300}
+#imagePrompt .small{color:#096861}
+.prompt-body{padding:0 13px 13px}
+.prompt-body p{font-size:13px;margin:0 0 10px}
+.prompt-body .line{flex-wrap:wrap;gap:5px;min-height:30px;font-weight:650}
+.prompt-body .link{padding:2px 0;font-size:12px;color:#096861}
+.prompt-body textarea{width:100%;min-width:0;display:block;background:#fffef7;color:var(--ink);border:1px solid #aabcb3;border-radius:8px;resize:vertical;padding:8px 10px;font:inherit;overflow-wrap:anywhere}
+#promptStyle{font-size:13px;padding:6px 8px}
+.prompt-style{margin:9px 0 6px}
+.prompt-flag{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;font-size:13px}
+.prompt-flag input{margin:0;flex-shrink:0;width:16px;height:16px}
+#promptSwatches{display:flex;gap:3px;margin-left:auto}
+#promptSwatches i{height:15px;width:15px;border:1px solid #1338474d;border-radius:50%}
+#promptResult{font-size:13px;min-height:6em}
+.prompt-copy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+#copyPrompt{background:var(--mint);color:white;border-color:var(--mint);padding:9px 15px}
+#copyPrompt:hover{background:var(--ink)}
+#promptStatus{flex:1 1 130px;font-size:13px;font-weight:600;color:#096861}
+.prompt-body #promptTip{margin:8px 0 0;font-size:12px}
+@media(max-width:480px){#imagePrompt textarea{font-size:16px}#promptSwatches i{width:12px;height:12px}}
 @media(min-width:721px){.scene{position:sticky;top:12px}}
 @media(max-width:870px){#stylebar button{font-size:12px}#stylebar canvas{height:58px}}
 @media(max-width:380px){#stylebar button{font-size:11px}#stylebar{gap:4px}}
@@ -84,6 +111,23 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div id="cardPanel" class="block">
 <div class="small" data-en="Starting point" data-fr="Point de départ"></div>
 <div class="actions"><select id="preset" aria-label="Scene / Paysage"></select><input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden><button id="upload" data-en="↑ Import image" data-fr="↑ Importer une image"></button></div>
+<details id="imagePrompt">
+<summary><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H3V21H20V12M3 17L8 11L13 17L16 14L20 18"/><path fill="#ffa520" stroke="none" d="M18 0Q19 5 24 6Q19 7 18 12Q17 7 12 6Q17 5 18 0Z"/></svg><span data-en="Image prompt" data-fr="Prompt d’image"></span></summary>
+<div class="prompt-body">
+<p data-en="Copy this prompt into your image generator, then import the result here. Studio only prepares the text." data-fr="Copie ce prompt dans ton générateur d’images, puis importe le résultat ici. Le Studio prépare seulement le texte."></p>
+<div class="line"><label for="promptSubject" data-en="Describe your scene" data-fr="Décris ton paysage"></label><button type="button" class="link" id="promptExample" data-en="Use example" data-fr="Utiliser l’exemple"></button></div>
+<textarea id="promptSubject" rows="2" maxlength="700" autocomplete="off" spellcheck="false"></textarea>
+<div class="line prompt-style"><label for="promptStyle" data-en="Prompt style" data-fr="Style du prompt"></label>
+<select id="promptStyle"><option value="illustration" data-en="Illustration" data-fr="Illustration"></option><option value="poster" data-en="Poster" data-fr="Affiche"></option><option value="pixel" data-en="Pixel art" data-fr="Pixel art"></option></select></div>
+<label class="prompt-flag"><input id="promptColors" type="checkbox" checked><span data-en="Use current filament colors" data-fr="Utiliser les couleurs des bobines"></span><span id="promptSwatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
+<label class="prompt-flag"><input id="promptPrint" type="checkbox" checked><span data-en="Simplify for 3D printing" data-fr="Simplifier pour l’impression 3D"></span></label>
+<label class="prompt-flag"><input id="promptReveal" type="checkbox" checked><span data-en="Reveal the scene from bottom to top" data-fr="Dévoiler le paysage de bas en haut"></span></label>
+<div class="line"><label class="small" for="promptResult" data-en="Your prompt" data-fr="Ton prompt"></label></div>
+<textarea id="promptResult" rows="6" readonly spellcheck="false" dir="auto"></textarea>
+<div class="prompt-copy"><button type="button" id="copyPrompt" data-en="Copy prompt" data-fr="Copier le prompt"></button><span id="promptStatus" role="status"></span></div>
+<p id="promptTip" data-en="After import, choose the same style below. Colors may shift during conversion. Check the crop and color 4 in Calendar view." data-fr="Après l’import, choisis le même style ci-dessous. Les couleurs peuvent changer. Vérifie le cadrage et la couleur 4 en vue Calendrier."></p>
+</div>
+</details>
 <div id="stylebar">
 <button data-mode="illustration"><canvas aria-hidden="true"></canvas><span></span></button>
 <button data-mode="poster"><canvas aria-hidden="true"></canvas><span></span></button>
@@ -687,6 +731,72 @@ const isSmooth=()=>style!=='pixel';
 const paper=()=>say('Illustration','Illustration');
 const nameOf=m=>m==='illustration'?paper():m==='poster'?say('Poster','Affiche'):say('Pixel art','Pixel art');
 const ranges=['light','contrast','zoom','panX','panY'];
+// The prompt is a text-only aid. It never reads photos or writes to the card editor.
+function imagePromptText(subject,mode,inks,forPrint,reveal){
+ const scene=subject.trim()||say('[Describe your scene]','[Décris ton paysage]');
+ const look={
+   illustration:say('Draw a playful flat illustration with smooth contours, broad shapes and clear silhouettes. Design for a 168 × 176 sampling grid.',
+                    'Crée une illustration ludique en aplats avec des contours lisses et des silhouettes nettes. Les formes doivent rester lisibles sur une grille de 168 × 176 points.'),
+   poster:say('Create a bold travel poster with strong silhouettes, geometric forms and four distinct levels of light and shade. Design for a 168 × 176 sampling grid.',
+             'Compose une affiche de voyage avec des silhouettes fortes, des formes géométriques et quatre niveaux de luminosité distincts. Vise une lecture claire sur une grille de 168 × 176 points.'),
+   pixel:say('Draw crisp pixel art on a 42 × 44 grid of square pixels. Group pixels into chunky shapes, with clean stepped edges and no dithering or smoothing.',
+             'Crée un dessin en pixel art sur une grille de 42 × 44 pixels carrés. Regroupe les pixels en formes compactes aux contours en escalier, sans tramage ni lissage.')
+ };
+ const lines=[
+   say('Create one image of this scene. ','Crée une seule image de cette scène. ')+scene,
+   look[mode],
+   say('Use a nearly square portrait format, 21:22, for an 84 × 88 mm card. Fill the image to every edge. The frame hides 3 mm on the left and right. Keep the main subject and key details inside the central 84% of the image.',
+       'Adopte un format vertical presque carré de 21:22 pour une carte de 84 × 88 mm. Prolonge le décor jusqu’aux bords. Le cadre masque 3 mm à gauche et à droite. Garde le sujet principal et les détails importants à au moins 8 % de chaque bord.')
+ ];
+ if(inks){
+   lines.push(say('Use only the four solid colors ','Utilise uniquement les quatre couleurs unies ')+inks.join(', ')+
+     say('. Include one broad shape in the fourth color (','. Prévois une grande forme dans la quatrième couleur (')+inks[3]+
+     say(') away from the edges. Keep neighboring shapes easy to tell apart.',') loin des bords. Différencie clairement les formes voisines.'));
+ }else{
+   lines.push(say('Use four solid colors with distinct brightness levels. Include a broad dark shape away from the edges.',
+                  'Utilise quatre couleurs unies de luminosités distinctes. Prévois une grande forme sombre loin des bords.'));
+ }
+ if(forPrint)lines.push(say('Simplify for 3D printing with a 0.4 mm nozzle. Favor connected shapes and features at least 2 mm wide at print size. Avoid fine lines, tiny islands and narrow gaps.',
+                           'Simplifie les formes pour une impression 3D avec une buse de 0,4 mm. Privilégie les formes continues et les détails d’au moins 2 mm de large à taille réelle. Évite les traits fins, les petits îlots et les espaces étroits.'));
+ if(reveal)lines.push(say('The picture appears gradually from bottom to top. Give the lower third a recognizable foreground, reveal the main subject in the middle and finish with a surprise in the upper third. Keep it one continuous scene.',
+                         'La scène se dévoile progressivement de bas en haut. Place un premier plan reconnaissable dans le tiers inférieur, le sujet principal au centre et une surprise dans le tiers supérieur. Garde une composition continue.'));
+ lines.push(say('Show only the flat artwork. No text, color samples, borders, visible grid, logos, gradients, texture, transparency or 3D mockup.',
+                'Montre uniquement le dessin à plat, sans texte, nuancier, bordure, grille visible, logo, dégradé, texture, transparence ni maquette en 3D.'));
+ return lines.join('\n\n');
+}
+let promptFollowsStyle=true;
+function refreshPrompt(){
+ const subject=$('promptSubject'),mode=$('promptStyle'),output=$('promptResult');
+ const example=say('A lighthouse above a fishing boat at sunset, with a gull overhead.',
+                   'Un phare au-dessus d’une barque au coucher du soleil, avec un goéland dans le ciel.');
+ if(subject.value&&subject.value===subject.placeholder)subject.value=example;
+ subject.placeholder=example;
+ $('promptExample').hidden=!!subject.value.trim();
+ if(promptFollowsStyle)mode.value=style;
+ const useColors=$('promptColors').checked;
+ $('promptSwatches').hidden=!useColors;
+ [...$('promptSwatches').children].forEach((chip,i)=>{chip.style.backgroundColor=colors[i];chip.title=colors[i]});
+ const text=imagePromptText(subject.value,mode.value,useColors?colors:null,$('promptPrint').checked,$('promptReveal').checked);
+ if(output.value!==text){output.value=text;output.scrollTop=0;$('promptStatus').textContent=''}
+}
+$('promptSubject').oninput=refreshPrompt;
+$('promptExample').onclick=()=>{
+ $('promptSubject').value=$('promptSubject').placeholder;refreshPrompt();$('promptSubject').focus();
+};
+$('promptStyle').onchange=()=>{promptFollowsStyle=false;refreshPrompt()};
+for(const id of ['promptColors','promptPrint','promptReveal'])$(id).onchange=refreshPrompt;
+$('copyPrompt').onclick=async()=>{
+ const output=$('promptResult'),text=output.value,status=$('promptStatus');
+ status.textContent='';
+ try{
+   await navigator.clipboard.writeText(text);
+   if(output.value===text)status.textContent=say('Copied. Paste it into your image generator.','Copié. Colle le texte dans ton générateur d’images.');
+ }catch{
+   if(output.value!==text||tab!=='card'||!$('imagePrompt').open)return;
+   output.focus();output.select();
+   status.textContent=say('Text selected. Use Copy, Ctrl+C or ⌘C.','Texte sélectionné. Utilise Copier, Ctrl+C ou ⌘C.');
+ }
+};
 const originalGrid=n=>{
  const raw=atob(smoothMonths[n]),out=new Uint8Array(168*176);
  let p=0;
@@ -903,7 +1013,7 @@ function palette(){
  all('#palette input').forEach((b,i)=>b.oninput=()=>{
    const c=b.value.toUpperCase();
    if(tab==='head')plastic=c;else{colors[i]=c;paletteIndex=4;$('scheme').value='4';$('brushes').children[i].style.background=c}
-   message();if(tab==='card')thumbnails();choices();preview();
+   message();if(tab==='card')thumbnails();refreshPrompt();choices();preview();
  });
 }
 function render(){
@@ -925,7 +1035,7 @@ function render(){
  options($('preset'),[...months(),say('Custom','Personnalisé')],scene);$('preset').options[12].disabled=true;
  options($('dial'),months(),month);
  options($('scheme'),say(['Original palette','Coast','Forest','Lilac','Custom colors'],['Palette d’origine','Littoral','Forêt','Lilas','Couleurs personnalisées']),paletteIndex);$('scheme').options[4].disabled=true;
- if(isCard)controls();$('penWidth').hidden=!isSmooth();palette();choices();preview();
+ if(isCard)controls();$('penWidth').hidden=!isSmooth();palette();refreshPrompt();choices();preview();
 }
 $('scheme').onchange=e=>{paletteIndex=+e.target.value;colors=schemes[paletteIndex].slice();message();render()};
 $('day').oninput=assembled;$('dial').onchange=e=>{month=+e.target.value;assembled()};
