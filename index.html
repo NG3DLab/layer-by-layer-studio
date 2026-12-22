@@ -96,15 +96,65 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 @media(min-width:721px){.scene{position:sticky;top:12px}}
 @media(max-width:870px){#stylebar button{font-size:12px}#stylebar canvas{height:58px}}
 @media(max-width:380px){#stylebar button{font-size:11px}#stylebar{gap:4px}}
+/* Photo controls and filament slots */
+article>section{min-width:0}
+#stylebar{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#stylebar button{min-width:0;padding:6px 2px;font-size:clamp(11px,1.45vw,13px)}
+#stylebar canvas{height:auto;aspect-ratio:21/22;width:min(90%,72px)}
+#view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);position:relative}
+#view>*{grid-area:1/1}
+#reference{position:relative;pointer-events:none;aspect-ratio:21/22;overflow:hidden;border-radius:2.2%;--cut:50%}
+#original{display:block;width:100%;height:100%;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#reference::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);height:100%;width:2px;background:white;box-shadow:0 0 5px #133847}
+#pixels,#reference{height:min(95%,53vh,550px);max-width:96%;width:auto;max-height:none}
+#splitRow{gap:10px;font-size:12px}#splitRow input{flex:1;min-width:32px;width:50%}
+#refine{padding:8px 12px 10px;border-radius:12px;background:#e3ede4;margin:6px 0 10px}
+#refine label{display:flex;gap:8px;align-items:center;font-weight:650;font-size:13px}
+#detailLevel{flex:1;min-width:45px}#strength{min-width:70px;text-align:right;color:#066763}
+#levelTip,#mapTip,#stockStatus,#contrastTip,#paletteHelp{font-size:12px;margin:4px 0}
+#contrastTip{padding:8px 10px;background:#fff0cf;border-radius:9px;color:#784016}
+#stockStatus{color:#096861;font-weight:650}
+#paletteBox{padding:12px 0}
+#palOpts{margin-bottom:6px}#palOpts select{padding:8px 6px;font-size:13px}
+#paletteBox .swatch{border-radius:10px 10px 0 0;border-bottom:0;min-width:0}
+#paletteBox .swatch input{min-width:18px}
+#spools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#spools select,#spools input{width:100%;display:block;min-width:0;text-align:center;font-size:12px;padding:6px 1px;border-radius:0 0 9px 9px;background:#fffef7;border:1px solid #becbbf;color:var(--ink)}
+#spools input{font:12px ui-monospace,Consolas,monospace;cursor:text;border-radius:0;border-bottom:0;padding:2px 0 5px;border-top:0;text-transform:uppercase}
+#spools input:invalid{color:#a33d1f}
+#paletteBox button,#tools button{font-size:12px;padding:7px 9px}
+#paletteBox .link{padding:5px 1px}
+#inkActions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#inkActions button{flex:1;white-space:nowrap}
+#paletteBox button#stockLoad{display:flex;align-items:center;justify-content:center;gap:5px}
+#stockChips{display:flex}#stockChips i{width:13px;height:13px;border-radius:50%;border:1px solid #19343a50}
+#stockChips i+i{margin-left:-3px}
+#paletteBox #photoPalette{background:var(--mint);color:white;border-color:var(--mint)}
+#paletteBox #photoPalette:hover{background:var(--ink)}
+#tools{gap:7px}#tools #penWidth{flex:0 0 86px;min-width:86px}#brushes button{padding:0}
+#paintHint{margin:4px 0;font-size:12px}
+#photoTools .small{font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:#436065}
+#pixelChoice select,#toneChoice select{padding:6px 8px;font-size:13px;flex:1;min-width:0}
+#toneChoice,#pixelChoice{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;margin:7px 0}
+#fadeVal{text-align:right;min-width:36px}
+#photoTools #fadeRow span{min-width:0}
+#photoTools .photoFlags span{min-width:0}
+#preset{min-width:80px}
+#view:has(#pixels:not([hidden])){height:min(56vh,570px,48vw)}
+@media(max-width:870px){#spools select,#spools input{font-size:11px}#spools,.palette{gap:4px}.toolbar button{font-size:12px;padding:7px 10px}}
+@media(max-width:720px){#view:has(#pixels:not([hidden])){height:min(84vw,52vh,410px)}.toolbar{flex-wrap:wrap}#stylebar button{font-size:12px}#paletteBox #spools select,#paletteBox #spools input{font-size:12px}}
+@media(max-width:410px){#stylebar button{font-size:11px}#stylebar{gap:4px}.toolbar button{padding:7px 8px}.actions button{padding:8px 6px}.brand{letter-spacing:-.8px}#paletteBox #spools input{font-size:11px}}
+
 </style></head>
 <body><main>
 <header><div class="brand"><svg width="40" height="37" viewBox="0 0 40 37" aria-hidden="true"><path d="M0 9 20 0 40 9 20 18Z" fill="#ffa520"/><path d="M0 13 20 22 40 13V19L20 28 0 19Z" fill="#1eafab"/><path d="M0 23 20 32 40 23V28L20 37 0 28Z" fill="#133847"/></svg>Layer by Layer <b>Studio</b></div>
 <div class="brandline"><span class="status" data-en="●  Photos stay on your device" data-fr="●  Tes photos restent sur ton appareil"></span><button id="lang">FR</button></div></header>
 <article><section class="scene">
-<div class="toolbar"><button id="whole" data-en="Calendar" data-fr="Calendrier"></button><button id="piece"></button></div>
+<div class="toolbar"><button id="whole" data-en="Calendar" data-fr="Calendrier"></button><button id="piece"></button><button id="compare" hidden data-fr="Comparer" data-en="Compare"></button></div>
 <div id="view"><svg id="calendar" viewBox="-9 -8 220 222" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"></svg>
-<canvas width="420" height="440" id="pixels" hidden></canvas><svg id="solo" fill-rule="evenodd" hidden></svg></div>
+<canvas width="420" height="440" id="pixels" hidden></canvas><div id="reference" hidden><canvas id="original" width="840" height="880"></canvas></div><svg id="solo" fill-rule="evenodd" hidden></svg></div>
 <div class="scale" id="scale"><label><span data-en="Day" data-fr="Jour"></span><input id="day" type="range" value="31" min="1" max="31"><output id="dayVal">31</output></label><select id="dial" aria-label="Month / Mois"></select></div>
+<div id="splitRow" class="scale" hidden><span data-en="Photo" data-fr="Photo"></span><input type="range" id="split" min="0" max="100" value="50" aria-label="Photo / 3MF"><span data-en="Card" data-fr="Carte"></span></div>
 <div class="caption" id="caption" hidden></div>
 </section>
 <section><nav class="modes"><button data-tab="card" data-en="Scene" data-fr="Paysage"></button><button data-tab="face" data-en="Faceplate" data-fr="Façade"></button><button data-tab="head" data-en="Print head" data-fr="Tête"></button></nav>
@@ -119,7 +169,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div class="line"><label for="promptSubject" data-en="Describe your scene" data-fr="Décris ton paysage"></label><button type="button" class="link" id="promptExample" data-en="Use example" data-fr="Utiliser l’exemple"></button></div>
 <textarea id="promptSubject" rows="2" maxlength="700" autocomplete="off" spellcheck="false"></textarea>
 <div class="line prompt-style"><label for="promptStyle" data-en="Prompt style" data-fr="Style du prompt"></label>
-<select id="promptStyle"><option value="illustration" data-en="Illustration" data-fr="Illustration"></option><option value="poster" data-en="Poster" data-fr="Affiche"></option><option value="pixel" data-en="Pixel art" data-fr="Pixel art"></option></select></div>
+<select id="promptStyle"><option value="illustration" data-en="Illustration" data-fr="Illustration"></option><option value="poster" data-en="Poster" data-fr="Affiche"></option><option value="portrait" data-fr="Portrait" data-en="Portrait"></option><option value="pixel" data-en="Pixel art" data-fr="Pixel art"></option></select></div>
 <label class="prompt-flag"><input id="promptColors" type="checkbox" checked><span data-en="Use current filament colors" data-fr="Utiliser les couleurs des bobines"></span><span id="promptSwatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
 <label class="prompt-flag"><input id="promptPrint" type="checkbox" checked><span data-en="Simplify for 3D printing" data-fr="Simplifier pour l’impression 3D"></span></label>
 <label class="prompt-flag"><input id="promptReveal" type="checkbox" checked><span data-en="Reveal the scene from bottom to top" data-fr="Dévoiler le paysage de bas en haut"></span></label>
@@ -132,28 +182,58 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div id="stylebar">
 <button data-mode="illustration"><canvas aria-hidden="true"></canvas><span></span></button>
 <button data-mode="poster"><canvas aria-hidden="true"></canvas><span></span></button>
+<button data-mode="portrait"><canvas aria-hidden="true"></canvas><span></span></button>
 <button data-mode="pixel"><canvas aria-hidden="true"></canvas><span></span></button>
 </div>
 <p id="hint"></p>
+<div id="refine" hidden>
+<label for="detailLevel"><span data-en="Detail" data-fr="Détail"></span>
+<input type="range" id="detailLevel" min="0" max="2" step="1" value="1"><output id="strength" for="detailLevel"></output></label>
+<p id="levelTip"></p>
+</div>
+<label id="pixelChoice" hidden><span data-en="Pixel size" data-fr="Taille des pixels"></span><select id="pixelSize">
+<option value="2" selected>2 mm · 42 × 44</option><option value="1">1 mm · 84 × 88</option></select></label>
 <div id="photoTools" hidden>
+<label id="toneChoice" hidden><span data-en="Portrait" data-fr="Portrait"></span>
+<select id="separation"><option value="tones" data-fr="Ombres et lumière" data-en="Light and shadow"></option><option value="color" data-fr="Couleurs de la photo" data-en="Photo colors"></option></select></label>
 <details id="crop"><summary data-en="Crop &amp; zoom" data-fr="Cadrage et zoom"></summary>
 <label><span data-en="Zoom" data-fr="Zoom"></span><input id="zoom" type="range" min="100" max="300" value="100"></label>
 <label><span data-en="Horizontal" data-fr="Horizontal"></span><input id="panX" type="range" min="-100" max="100" value="0"></label>
 <label><span data-en="Vertical" data-fr="Vertical"></span><input id="panY" type="range" min="-100" max="100" value="0"></label>
 <button id="center" class="link" data-en="Reset crop" data-fr="Réinitialiser le cadrage"></button>
-</details><label><span data-fr="Luminosité" data-en="Brightness"></span><input id="light" type="range" min="-100" max="100" value="0"></label><label><span data-fr="Contraste" data-en="Contrast"></span><input id="contrast" type="range" min="40" max="240" value="115"></label><div class="photoFlags"><label><input type="checkbox" id="preserveColors" checked><span data-en="Preserve colors" data-fr="Préserver les couleurs"></span></label><label><input type="checkbox" id="invert"><span data-en="Invert tones" data-fr="Inverser les tons"></span></label></div><p class="small" data-en="Choose your spool colors before importing matching artwork. Uncheck Preserve colors to compare with the original conversion." data-fr="Si ton dessin reprend les couleurs de tes bobines, choisis-les avant l’import. Décoche Préserver les couleurs pour comparer avec la conversion d’origine."></p></div>
-<div class="actions"><div id="brushes"></div><select id="penWidth" aria-label="Brush / Pinceau"><option value="1" data-en="Fine" data-fr="Fin"></option><option value="2" selected data-en="Medium" data-fr="Moyen"></option><option value="4" data-en="Broad" data-fr="Large"></option></select><button id="undo" data-en="Undo" data-fr="Annuler"></button><button id="blank" data-en="Clear" data-fr="Effacer"></button></div>
-<p><button id="resetImage" class="link" hidden data-en="Restore unpainted card" data-fr="Revenir à la carte sans retouches"></button></p>
+</details>
+<label id="fadeRow" hidden><span data-en="Soften edges" data-fr="Simplifier le pourtour"></span><input id="fade" type="range" min="0" max="100" value="0" step="5"><output id="fadeVal" for="fade"></output></label>
+<label><span data-fr="Luminosité" data-en="Brightness"></span><input id="light" type="range" min="-100" max="100" value="0"></label>
+<label><span data-fr="Contraste" data-en="Contrast"></span><input id="contrast" type="range" min="40" max="240" value="115"></label>
+<div class="photoFlags"><label id="preserveFlag"><input type="checkbox" id="preserveColors" checked><span data-en="Preserve colors" data-fr="Préserver les couleurs"></span></label><label><input type="checkbox" id="invert"><span data-en="Invert tones" data-fr="Inverser les tons"></span></label></div>
+<p id="mapTip"></p></div>
+
+<div class="actions" id="tools"><div id="brushes"></div><select id="penWidth" aria-label="Brush / Pinceau"><option value="1" data-en="Fine" data-fr="Fin"></option><option value="2" selected data-en="Medium" data-fr="Moyen"></option><option value="4" data-en="Broad" data-fr="Large"></option></select><button id="eraser" data-en="Eraser" data-fr="Gomme" aria-pressed="false"></button><button id="undo" data-en="Undo" data-fr="Annuler"></button><button id="blank" data-en="Clear" data-fr="Effacer"></button></div>
+<p id="paintHint"></p><p><button id="resetImage" class="link" hidden data-en="Restore unpainted card" data-fr="Revenir à la carte sans retouches"></button></p>
 </div>
 <div id="fixedPanel" class="block" hidden><div class="choices" id="choices"></div></div>
-<div class="block"><div class="line"><span class="small" id="paletteLabel"></span><button id="restore" class="link" data-en="Reset colors" data-fr="Couleurs d’origine"></button></div>
+<div class="block" id="paletteBox">
+<div class="line"><span class="small" id="paletteLabel"></span><button id="restore" class="link" data-en="Reset colors" data-fr="Couleurs d’origine"></button></div>
 <div class="palette" id="palette"></div>
-<div class="actions" id="palOpts"><select id="scheme" aria-label="Palette"></select></div></div>
+<div id="spools"></div>
+<div class="actions" id="palOpts">
+<select id="scheme" aria-label="Palette"></select>
+<button id="warm" data-en="Sepia" data-fr="Sépia"></button>
+<button id="photoPalette" data-en="From photo" data-fr="Depuis la photo"></button>
+</div>
+<div id="inkActions">
+<button id="stockSave" data-en="Save my 4 spools" data-fr="Mémoriser mes 4 bobines"></button>
+<button id="stockLoad"><span id="stockChips" aria-hidden="true"></span><span data-en="Use my spools" data-fr="Mes bobines"></span></button>
+</div>
+<p id="stockStatus" role="status"></p>
+<p id="paletteHelp"></p><p id="contrastTip" role="status" hidden></p>
+</div>
+
 <div class="block"><div class="line"><span class="small" id="dimensions"></span><b class="caps" id="changes"></b></div>
 <p id="advice"></p><p id="flushNote" role="note" hidden></p><button id="export"><span id="exportLabel"></span><span>↓</span></button>
 <div role="status" id="note"></div></div>
 </section></article>
-<footer><span>Layer by Layer &nbsp; / &nbsp; V4.6 &nbsp; · &nbsp; Studio beta</span><span>Anycubic Kobra S1 &nbsp; / &nbsp; PLA &nbsp; / &nbsp; 0.4 mm &nbsp; / &nbsp; 0.20 mm</span></footer>
+<footer><span>Layer by Layer &nbsp; / &nbsp; V4.7 &nbsp; · &nbsp; Studio beta</span><span>Anycubic Kobra S1 &nbsp; / &nbsp; PLA &nbsp; / &nbsp; 0.4 mm &nbsp; / &nbsp; 0.20 mm</span></footer>
 </main>
 <script>// Layer by Layer | 42 x 44 in top-to-bottom display order, 2 mm per pixel.
 // Offline and synchronous. The embedded profile comes from the tested V4.4 plate.
@@ -668,7 +748,7 @@ const assets={"head":["<title>Classic \u00b7 04<\/title><g transform=\"translate
   }
   // Convert one imported photo at card resolution. The four indices keep
   // their roles (cool, light, warm, shadow) when the user swaps filaments.
-  root.sceneColors = function sceneColors(rgba, brightness=0, contrast=115, invert=false, palette) {
+  root.sceneColors = function sceneColors(rgba, brightness=0, contrast=115, invert=false, palette, level=1) {
     if (!rgba || rgba.length !== 4*N) throw new RangeError('Expected a 168 x 176 RGBA image');
     const light=clamp(+brightness,-100,100), slope=clamp(+contrast,40,240)/100;
     const flat=flatColors(rgba,palette,light,slope);
@@ -678,8 +758,14 @@ const assets={"head":["<title>Classic \u00b7 04<\/title><g transform=\"translate
     } else {
       separatePhoto(rgba,light,slope,illustration,poster,work);
     }
-    tidy(poster,work,false);tidy(work,poster,false);merge(poster,10);
-    tidy(illustration,work,false);tidy(work,illustration,false);merge(illustration,14);
+    function finish(grid,threshold) {
+      tidy(grid,work,false);
+      if (level===2) grid.set(work);
+      else tidy(work,grid,false);
+      if (level===0) {tidy(grid,work,false);tidy(work,grid,false)}
+      merge(grid,level===0?32:level===2?7:threshold);
+    }
+    finish(poster,10);finish(illustration,14);
     const pixel=pixelBlocks(illustration);
     if (invert) for (const grid of [illustration,poster,pixel])
       for (let i=0;i<grid.length;i++) grid[i]=inverse[grid[i]];
@@ -767,7 +853,7 @@ const assets={"head":["<title>Classic \u00b7 04<\/title><g transform=\"translate
     }
     return pixel;
   }
-  root.styleMap = function styleMap(rgba, style = 'illustration', brightness = 0, contrast = 115, invert = false) {
+  root.styleMap = function styleMap(rgba, style = 'illustration', brightness = 0, contrast = 115, invert = false, level = 1) {
     if (!rgba || rgba.length !== 4 * N) throw new RangeError('Expected a 168 x 176 RGBA image');
     if (style !== 'illustration' && style !== 'poster') throw new RangeError('Unknown photo style');
     const illustration = style === 'illustration';
@@ -815,10 +901,287 @@ const assets={"head":["<title>Classic \u00b7 04<\/title><g transform=\"translate
       cells[i] = tone < dark || ink ? navy : tone > bright ? ivory : warm ? orange : teal;
     }
     tidy(cells, scratch, illustration); tidy(scratch, cells, false);
-    merge(cells, illustration ? 12 : 9);
+    if (level===0) {tidy(cells,scratch,false);tidy(scratch,cells,false)}
+    merge(cells, level===0?32:level===2?7:illustration?12:9);
     if (invert) for (let i = 0; i < N; i++) cells[i] = inverse[cells[i]];
     return cells;
   };
+})(window);
+
+// Layer by Layer | four-tone portraits, 0.5 mm sampling pitch.
+(function (root) {
+  'use strict';
+  const W = 168, H = 176, N = W * H;
+  const warm = ['#FFF2DA', '#C69766', '#795849', '#281F23'];
+  const profiles = [
+    { radius: 3, noise: .175, edge: .32, high: .20, accent: .72 },
+    { radius: 2, noise: .116, edge: .52, high: .31, accent: .94 },
+    { radius: 1, noise: .130, edge: .72, high: .37, accent: .94 }
+  ];
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  function validate(p) {
+    if (!p || p.length !== 4 * N) throw new RangeError('Expected a 168 x 176 RGBA image');
+  }
+  // The portrait treatment changes contrast towards the edges, so explicitly
+  // reject a featureless image before that treatment can create a false motif.
+  function flat(p) {
+    for (let j = 4; j < p.length; j += 4) {
+      if (Math.abs(p[j] - p[0]) >= 4 || Math.abs(p[j + 1] - p[1]) >= 4
+          || Math.abs(p[j + 2] - p[2]) >= 4) return false;
+    }
+    return true;
+  }
+
+  // Rank spool IDs by linear-light luminance. Their physical order stays fixed.
+  function luminance(hex) {
+    function linear(i) {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+    }
+    return .2126 * linear(1) + .7152 * linear(3) + .0722 * linear(5);
+  }
+
+  // Integral image with a zero border. Truncate windows along the card edges.
+  function blur(data, radius) {
+    const out = new Float32Array(N), stride = W + 1;
+    const sum = new Float64Array(stride * (H + 1));
+    for (let i = 0; i < N; i++) {
+      const p = i + (i / W | 0) + stride + 1;
+      sum[p] = sum[p - 1] + sum[p - stride] - sum[p - stride - 1] + data[i];
+    }
+    for (let i = 0; i < N; i++) {
+      const x = i % W, y = i / W | 0;
+      const x0 = Math.max(0, x - radius), x1 = Math.min(W, x + radius + 1);
+      const y0 = Math.max(0, y - radius), y1 = Math.min(H, y + radius + 1);
+      out[i] = (sum[x1 + y1 * stride] - sum[x0 + y1 * stride]
+        - sum[x1 + y0 * stride] + sum[x0 + y0 * stride]) / ((x1 - x0) * (y1 - y0));
+    }
+    return out;
+  }
+
+  // Reduce fur and sensor noise without averaging across strong edges.
+  function denoise(data, radius, range) {
+    const out = new Float32Array(N), w = [];
+    for (let i = -radius; i <= radius; i++) w.push(Math.exp(-i * i / (radius * radius * .68)));
+    for (let i = 0; i < N; i++) {
+      const x = i % W, y = i / W | 0;
+      let sum = 0, weight = 0;
+      for (let v = Math.max(-radius, -y); v <= Math.min(radius, H - 1 - y); v++) {
+        for (let u = Math.max(-radius, -x); u <= Math.min(radius, W - 1 - x); u++) {
+          const j = i + u + v * W, d = (data[j] - data[i]) / range;
+          const wt = w[u + radius] * w[v + radius] / (1 + d * d);
+          sum += data[j] * wt;
+          weight += wt;
+        }
+      }
+      out[i] = sum / weight;
+    }
+    return out;
+  }
+
+  // Narrow shadows between lighter regions can be an eye, mouth or outline.
+  function ridge(data, i, r) {
+    const x = i % W, y = i / W | 0;
+    if (x < r || x >= W - r || y < r || y >= H - r) return 0;
+    const a = W * r, b = a + r, c = a - r;
+    return Math.max(Math.min(data[i - r], data[i + r]), Math.min(data[i - a], data[i + a]),
+      Math.min(data[i - b], data[i + b]), Math.min(data[i - c], data[i + c])) - data[i];
+  }
+
+  function backgroundWeight(distance, fade) {
+    const t = clamp((distance - .23) / .24);
+    return fade * t * t * (3 - 2 * t);
+  }
+
+  function portraitTones(p, profile, fade, natural = false) {
+    const y = new Float32Array(N), distance = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      y[i] = (p[4 * i] * .25 + p[4 * i + 1] * .65 + p[4 * i + 2] * .1) / 255;
+    }
+    const { radius, noise } = profile;
+    const high = natural ? profile.high * .23 / .31 : profile.high;
+    const edge = natural ? profile.edge * .38 / .52 : profile.edge;
+    const accent = natural ? profile.accent * .5 / .94 : profile.accent;
+    const low = natural ? .17 : .22, base = natural ? .96 : 1.03;
+    const rankMix = natural ? .08 : .16;
+    const clean = denoise(y, radius, noise), soft = blur(blur(clean, 3), 3);
+    const tone = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const u = i % W / W - .5, v = (i / W | 0) / H - .5;
+      const d = Math.sqrt(u * u + v * v);
+      distance[i] = d;
+      const w = clamp((d - .31) / .22) * .78;
+      const pink = natural ? 0 : Math.max(0, (p[4 * i + 2] - p[4 * i + 1]) / 255);
+      tone[i] = (1 - w) * (.86 * clean[i] + .14 * Math.log(1 + 5 * clean[i]) / Math.log(6)
+        - .48 * pink) + w * soft[i];
+    }
+    const center = blur(tone, 1), fine = blur(blur(tone, 2), 1), medium = blur(blur(tone, 4), 3);
+    const broad = blur(blur(tone, 12), 8), wide = blur(blur(tone, 30), 21);
+    const rank = tone.slice().sort(), lo = rank[Math.round(N * .018)], hi = rank[Math.round(N * .982)];
+    const span = Math.max(.30, hi - lo), lut = new Float32Array(256);
+    const hist = tone.map(c => (c - lo) / span), sorted = hist.slice().sort();
+    for (let k = 0, pos = 0; k < 256; k++) {
+      while (pos < N && sorted[pos] < k / 255) pos++;
+      lut[k] = pos / N;
+    }
+    const out = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const c = tone[i], a = hist[i], q = lut[Math.round(clamp(a) * 255)];
+      const global = (a * (1 - rankMix) + rankMix * q - .5) * base + .5;
+      const local = (c - fine[i]) * high + (c - medium[i]) * high
+        + (c - broad[i]) * low + (c - wide[i]) * .09;
+      const line = Math.max(0, Math.max(ridge(tone, i, 2), ridge(tone, i, 4)) - .035) * accent;
+      const value = clamp(.5 + (global + local - .5 - line + edge * (c - center[i])));
+      // Preserve the central quarter-radius. Smooth the surroundings progressively
+      // without pretending to detect where the subject ends.
+      const weight = backgroundWeight(distance[i], fade);
+      out[i] = value + (clamp((broad[i] - lo) / span) - value) * weight;
+    }
+    return out;
+  }
+
+  function tidy(src, dst) {
+    const count = new Uint8Array(4);
+    for (let i = 0; i < N; i++) {
+      const x = i % W, y = i / W | 0;
+      count.fill(0);
+      for (let j = Math.max(0, y - 1); j <= Math.min(H - 1, y + 1); j++)
+        for (let k = Math.max(0, x - 1); k <= Math.min(W - 1, x + 1); k++)
+          count[src[j * W + k]]++;
+      let best = src[i];
+      for (let k = 0; k < 4; k++) if (count[k] > count[best]) best = k;
+      dst[i] = count[best] >= 5 || count[src[i]] < 3 ? best : src[i];
+    }
+  }
+
+  // A connected patch smaller than seven 0.5 mm samples may be lost in slicing.
+  // Reassign it to the neighbour sharing the longest physical edge.
+  function merge(cells, minSize) {
+    const seen = new Uint8Array(N), queue = new Uint16Array(N), count = new Uint32Array(4);
+    let tail, c, connected;
+    function visit(j) {
+      if (cells[j] !== c) count[cells[j]]++;
+      else if (!seen[j]) { seen[j] = 2; queue[tail++] = j; }
+      else if (seen[j] === 1) connected = true;
+    }
+    for (let i = 0; i < N; i++) {
+      if (seen[i]) continue;
+      c = cells[i]; count.fill(0); queue[0] = i; seen[i] = 2; tail = 1; connected = false;
+      for (let k = 0; k < tail; k++) {
+        const j = queue[k], x = j % W;
+        if (x) visit(j - 1);
+        if (x < W - 1) visit(j + 1);
+        if (j >= W) visit(j - W);
+        if (j < N - W) visit(j + W);
+      }
+      if (tail < minSize && !connected) {
+        let best = c;
+        for (let k = 0; k < 4; k++) if (count[k] > count[best]) best = k;
+        for (let k = 0; k < tail; k++) { cells[queue[k]] = best; seen[queue[k]] = 0; }
+        i--;
+      } else for (let k = 0; k < tail; k++) seen[queue[k]] = 1;
+    }
+  }
+
+  function clean(labels, detail) {
+    const scratch = new Uint8Array(N);
+    tidy(labels, scratch);
+    if (detail === 0) tidy(scratch, labels);
+    else labels = scratch;
+    merge(labels, detail === 0 ? 16 : 7);
+    return labels;
+  }
+
+  root.portraitGrid = function portraitGrid(rgba, light = 0, contrast = 115,
+      colors = warm, level = 1, fade = 0, invert = false) {
+    validate(rgba);
+    if (!Array.isArray(colors) || colors.length !== 4 || colors.some(h => !/^#[0-9a-f]{6}$/i.test(h))) {
+      throw new RangeError('Expected four #RRGGBB filament colors');
+    }
+    if (flat(rgba)) return new Uint8Array(N);
+    const order = [3, 2, 1, 0].sort((a, b) => luminance(colors[a]) - luminance(colors[b]));
+    if (invert) order.reverse();
+    const detail = clamp(Math.round(+level || 0), 0, 2);
+    const tone = portraitTones(rgba, profiles[detail], clamp(+fade / 100 || 0));
+    const gain = clamp(+contrast, 40, 240) / 115, shift = clamp(+light, -100, 100) / 255;
+    const labels = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+      const v = .5 + (tone[i] - .5) * gain + shift;
+      labels[i] = Math.round(clamp(v) * 3);
+    }
+    return clean(labels, detail).map(k => order[k]);
+  };
+
+  // Deterministic four-cluster palette fitted to the cropped RGB samples.
+  // Seed from brightness quantiles, then compare both lightness and chroma.
+  root.photoGroups = function photoGroups(rgba, light = 0, contrast = 115, level = 1, fade = 0) {
+    validate(rgba);
+    if (flat(rgba)) {
+      const color = '#' + [0, 1, 2].map(i => rgba[i].toString(16).padStart(2, '0')).join('').toUpperCase();
+      return {colors: Array(4).fill(color), cells: new Uint8Array(N)};
+    }
+    const detail = clamp(Math.round(+level || 0), 0, 2), strength = clamp(+fade / 100 || 0);
+    const gain = clamp(+contrast, 40, 240) / 115, shift = clamp(+light, -100, 100) / 255;
+    const y = portraitTones(rgba, profiles[detail], strength, true);
+    if (gain !== 1 || shift !== 0)
+      for (let i = 0; i < N; i++) y[i] = clamp(.5 + (y[i] - .5) * gain + shift);
+    function chroma(channel) {
+      const src = y.map((_, i) => (rgba[i * 4 + channel] - rgba[i * 4 + 1]) / 255);
+      const filtered = denoise(src, profiles[detail].radius, .1);
+      const soft = strength ? blur(blur(filtered, 12), 8) : null;
+      const result = new Float64Array(N);
+      for (let i = 0; i < N; i++) {
+        let c = filtered[i];
+        if (soft) {
+          const u = i % W / W - .5, v = (i / W | 0) / H - .5;
+          c += (soft[i] - c) * backgroundWeight(Math.sqrt(u * u + v * v), strength);
+        }
+        result[i] = 1.16 * c;
+      }
+      return result;
+    }
+    const r = chroma(0), b = chroma(2);
+    const sorted = Uint16Array.from({length: N}, (_, i) => i).sort((a, b) => y[a] - y[b]);
+    const seeds = [0, 1, 2, 3].map(k => sorted[Math.floor((k + .5) * N / 4)]);
+    const centers = seeds.map(i => [y[i], r[i], b[i]]);
+    const labels = new Uint8Array(N);
+    const sums = centers.map(() => new Float64Array(4));
+    for (let pass = 0; pass < 12; pass++) {
+      for (const sum of sums) sum.fill(0);
+      let changes = 0;
+      for (let i = 0; i < N; i++) {
+        let closest = 0, minimum = Infinity;
+        for (let k = 0; k < 4; k++) {
+          const c = centers[k], dy = c[0] - y[i], dr = c[1] - r[i], db = c[2] - b[i];
+          const d = dy * dy + dr * dr + db * db;
+          if (d < minimum) { closest = k; minimum = d; }
+        }
+        if (labels[i] !== closest) changes++;
+        labels[i] = closest;
+        const s = sums[closest];
+        s[0] += y[i]; s[1] += r[i]; s[2] += b[i]; s[3]++;
+      }
+      for (let k = 0; k < 4; k++) {
+        const s = sums[k];
+        if (s[3]) for (let j = 0; j < 3; j++) centers[k][j] = s[j] / s[3];
+      }
+      if (pass && !changes) break;
+    }
+    const shades = centers.map(([v, dr, db]) => {
+      const g = v - .25 * dr - .10 * db;
+      return '#' + [g + dr, g, g + db].map(c => Math.round(255 * clamp(c))
+        .toString(16).padStart(2, '0')).join('').toUpperCase();
+    });
+    // Tidy in the same tone order as the main portrait mode. Clipping to sRGB
+    // can affect a close pair, so rank the actual resulting hex colors last.
+    const tones = [0, 1, 2, 3].sort((a, b) => centers[a][0] - centers[b][0]);
+    const order = [3, 2, 1, 0].sort((a, b) => luminance(shades[b]) - luminance(shades[a]));
+    const colors = order.map(k => shades[k]);
+    const groups = clean(labels.map(k => tones.indexOf(k)), detail);
+    const cells = groups.map(k => order.indexOf(tones[k]));
+    return {colors, cells};
+  };
+  root.photoInks = function photoInks(rgba) { return root.photoGroups(rgba).colors; };
 })(window);
 
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
@@ -849,12 +1212,13 @@ function dial(data,a,b,degrees,c){
  part(assets.centre,defaults[2],a,b)+'<circle cx="'+a+'" cy="'+b+'" r="4.2" fill="'+(a===67?defaults[1]:defaults[3])+'"/>';
 }
 const smoothMonths=["Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/CEEriT8vQSaTPypBJJc/JUcenT8iRx2fFEE/DUEeoxJBPw1BHaURQT8NQRupDEc/J6sLRz8mrQ1BPyivDEE/J7ELQT8nsT80sz8ytTdBN7U3QTa3NkE2uDRDNLkxSS9BuTFJLkO5M0MwRbg0QjBGuDNBMEe4M0EvSbc/JEu2PyRMtj8iTbY/IU+1PyBGwEm0PyBFwUqzPkYZRcJLsjxKFkXCTLI7TBRGwk2xOk4TRcNOsDlQEUXET684URBGw1CvOFgIRsRRrjVdBkXFUqw0XwVGxVOrNGADRsVUmECRM2ECRsZVlkKPLnHGVpREji1xx1cRRztwx1kPSTtuyFkOTD8ATBNGyFuLToc1TxFGyVuKUIYzUg9GyV2IUoQyVQ1HyV6GVIMwWAxGyl4FVzFOwUkKRstfA0nATi5OwksIR8pJwFYBScFPK07ETAZHy0fDYcFQKE/FTQVGzEXGX8JSJE/HTgNGzUPIXsJUIVDHUAFHzELLXcJVH0/JWc1AzlvDVhxPy1jeWsRXGVDMWN9Zw1oXTs1Y4VfES8FNFkzPV+JXxEjFTRVL0EnATONNwUXFRshNFEnSRsRK5UvGQMZEzEwTSNJEx0nmSs5C0E0RRtRAzEjnSM9A000QROVG6UXnTQ9D5kXqROpMDkHpQ+xC7EwNQOtC7UDuTQvsQf/gTAr//9BMCf//0UwI///TSwf//9RMBepY/9FMBORk/81LA99t/8pLAtp2/8dLAdZ+/8VL0n9F/8NKzlHBeP/BScpVwXv/wEfFWcN9/kbAXcV//GTFf0L6Ysd/RPlgx39H917Jf0n1XMt/S/Nby39O8FrNf1HsWs1/VehZz39Z4VrRf17UYcFByUHBf2fFast/acdawUzLf0yKUcdawUvNf0OaSMlYw0rNf6NCy1bFSM9+pstWxUfRdYBHmMGJzVTHRtFyhEaYwYnNVMdF00TBZ4ZIlsOIwIHHgEDAU8lE00TBZIlIlcWJyYJJg0PLQtVCw2CLSpTFiMuERoZAy0HXQMVdjEuTx4fLh0OJx0PBQs1CwUDFWo5Lh8GKx4bNk8lGz0PHVpBMh8GJyYXNk8lGz0PHU5FNh8OHy4PPkctE0UHJT5JPhsWGy4LRkMuCQN9Kk1GHxYXNgdGPzYLTQcdIlFKIx4TNgNOOzYHVQMdElFWJx4bJgsKAy4DCjfCUWInJhcmFzZPJguCRWYrLg8uEzZLLgOKNWo7HhcuDz5HviluQx4TNgs+Q8YdckMmCz4DRju+AwYRdksmC443Vg8ODzoReksuA5IzhhMuBXpTyivNflM+A44b3XZXBgMeAwYLjhflamcmD5YT6WJnLgdCGw4bDhP1UmsuBz4fDj//AUJrfhsOP/8RLmuGFw4//x0ia4YXDj//KRJrjhMOP/81Am+OEw4//0JnDg8GC15f/057BgsaCw4LGl//Wm8GMw6H/2ZjBjMOh/9yVwYzDof/focOf/+Wdw5r/7pnDlf/4qf//w5z/////////////////////xwD//+UC///jAQ==","Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/KkE/PyVBPz8jRT8HQT8XRRRDLkE/GUEWQy5BPxlBFkMtQz8xQypJMkA/KUkvQz8sQzFDPy5BMEU/LkEvRT8vQS5GPz8fRj8XgwSCO0c/FYYBhjlHPxSRN0g/FJE3SD8TkzVJNEEckzVJNEEckzVJNEEckzRKM0MckTVKMEkZkTVKMEkajzZLMkMejTdLM0EgizhLM0EhiTlMMkEihzpNPxeFPEw/GIM9TT8SQQOBPk8sQh9DPwRPKUUdRT8DUBpBCkccRT8EUglBCkMISRxDPwVeCkMHSxxBPwdcDEEHTj8lWhVRLkMyWBVTLUMKwSZWFUnBSQ5DGUMKwShTFUnDSQ1DGUMJwyhQFknFSQxDJsUqShhJx0oKQybFPwxKykkzxz8KSc1JMscZQS1Jz0kwyRdDK0nRSS7LFkMqSdNKLMsXQSpJyYHKSswczS9BD0rJg8pJzBzNL0EOScqFyknLG88sRQtJyofKScoa0StFCknKislJyRrRLUELScmNyUrFG9MsQQpJyY/KScQb0zhJyZHKScMa1RnBGUnKk8pJwhnXGMEYScqWyUnBGdcXwxZJypjJShbbFcUUScqaykkV2xXFE0nJjMOMykkTxgDPAMQTxxFJyYrJispJEcUCzxnHD0rJisuLyUkQxQHRF8kNScqKzYvJSQ7HANEWywtJyorHQMaLyUoM2xXLCknKi8RFxIzKSQrdE80IScqMw0fDjslJCN4TzQdJyY3ER8SOyUkH3xTJCEnJjsNIxI/JSQXgFMkGScqPxEjDkMlKA+ESywRJypDER8SRykkB4xHLA0nKksNHw5TJSeQQzQFJypPERcSVyUnjD89JypTGQMeWyUgC4A/PSMmXzZjJRwHhDtFGyZnLmslGAOIO0UTKm8mdyUMB4g3CQMtAwkHLn8OhywHjC0XLRMu/h8sA4AtHzULLv4nsCEnPQMy/iQDsBUvPRsa/iQnkAU3RRca/iQjlAE3TQ8eFzZ/NhwjmTdNCyIXNn82HB+dM1UHIhc2fzYcHwQLiTNVAyYXNn82HC+NL4YXDRcOG0YbDRcOHCuRLxkLDQsZGwUCFw0XDhtGGw0XDhwrkVcNQwUCFw0XDhtGGw0XDhwnlVcNQwUCFw0XDhtGGw0XDhwjmVcNQwUCFw0XDhtGGw0XDhwjmTsFEw1OFw0XDhtGGw0XDhwfnTsFEw1OFw0XDhtGGw0XDhwfnTcNDw1OFw0XDhtGGw0XDh0boTMVahc2G0YbNh0XpTMVahc2Gy0HDhs2HRelLx1mFzYbKQ8KGzYdE6kvHWYXNhspDwobNh0TfQ8ZKyViay0HDnEPGRsNGx1TLV5rRnFHDSMVUy1ea0ZxRw0jFU81WmtGcUcNIxVPNVprRnFHDSMVSz1Wa0ZxRw0jFUs9VmtGcUcNIxVXJScFMmtGcUcNIxVTLSMFMiVnInF7FVMtHw0uDZcKcXsVTzUXFeZpexVLPRMV+lXfPQ8d/QpB20ULHf0eLdtFByX9LhnXTQsV/f0nVQMd/f0jVQMd/aMFhzUPJf2fBYM9CyX9mw1/PQct/ZMVd339jxV3TQMdAwX9ix1vTQMl/ZMda4H9iyVngf2HLV+J/YsdY439ix1jkf2DJVux/WclU9H9Sy1P5f03LU/1/SM1S/8F/RMFAx0DBUv/Ff0LJVP/JfctT/815y1P/0HXNUP/WcM9K/+Brz0T/6mb//8Zg///MWv////////////////////////oA///lAv//4wE=","Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8uTT8/FFc/PwtfPz8FToFSPz8AUYFVPztSg1Y/N1SDWD80VIVYPzFWhVo/LlaHWj8rWIdcPyhYiVwKRz8TWYldB0o/EVmLXQVMPw9ai14DTj8NWo1eAk4/DFuNdz8EW493PwJcj3g/AFyRdz8AUYJHkUeCcTpShESTRIRyOFSEQ5NDhHM4VIZAlUCGcjhVpVk+RAxWpVo7SApWpVo6SwdXpVs4TAdXkcGRWzdOBViQw5BcNm6Pw49dM3GPw49dMnKPw49eMHOPw49eK3iPw49fKWuBS4/Dj0uBUSlqg0qPw49Kg1AqaYRJj8OPSYRQPwZNhUmOw45JhVE/BUyHSI7DjkiHUD8CgkyIR47DjkeITIJAPwOGR4lGjsOORolHh0A/A4xAi0WOw45Fi0CMQT8DmkSOw45EmkI/AptDjsOOQ5tCPwObQ43DjUObQz8DnEKNw41CnEM/A51BjcONQZ1DFsEqQJ1AjcONQJ1EFsEqQKzDrEQVwylArMOsRBTFKEGrw6tFFMUoQZLBlsOWwZJFE8cnQZHDlcOVw5FFE8cnQpDFk8OTxZBGEskmQpHFksOSxZFGEcslQpLGkMOQxpJGEcsll8WPw4/Fl0IRzSGbxo3DjcabEc0RwQ2dxYzDjMWdEM8QwQ6dxorDisadQA/QD8MOnsWJw4nFnkEP0A7FD53FiMOIxZ1CD9EOxRCexYbDhsWeQw/RDccPQJ7FhcOFxZ5EDtINxw9BnsaDw4PGnkUN0wzJD0KexYLDgsWeRg7TC8sOQ57GgMOAxp5HDdQLyw9Dn8+fRw7BA80LzQfBBESfzZ9IE88KzQfBBEafyZ9KEtAJzwXDBEafx59KDcED0AnPBMUDR6DDoEsNwUAB0QzJB8UER5/Dn0sNwwHRC8sFxwNJncOdTQzYC8sFxwRJnMOcTQ3YCs0DyQRJm8ObTQ3ZCc9AAEEAxQZKmsOaTg3ZCc9DxwZLmMOYTw3aBkHRQsdDA0uXw5dPDdsCRdFByUUATJbDllAN20feVJXDlVAN3EbgUpbDlk4O3EbhUZbDlk0R2krNQcFAx0DBUZbDlkwS2knPQslSl8OXShLbSc9CyVKUQcVBlEkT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xUWV+ZLZXsVBmfmS2V7Fn8WNxY3FmtpcgMWfxY3FjcWZ21eFxZ/FjcWNxZnbg02LxZ/FjcWNxZnbncWfxY3FjcWS4p3Fn8WNxY3Fh+2dxZ/FjcWNxYH2msWfxY3Fjf/GksWfxY3Fi//QisWfxY3Fhv/fgMWfxY3Fgv/+i8WN///Hi8WN///Hi8WK///Kmf//zZX//9GR///Vjf//2Yn//92F///hgP///////////////////////////gD//+UC///jAQ==","Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/KkE/PyVBPz8kQypDPzNFJ0Q/BsUCwAHAAsUVSSNFPwjGAMMAxhZJIUY/CtEZRSJHPwrRGkMiRz8L0RtBIkg/EMcgQSFIPxLFPwRJPxPDPwRKPxTBPwRKPz8cSj8/G0s/PxtLPz8aTD8/Gkw/PxlNPw7MCMEDwQjMFk0/Ds0HwQPBB80WTT8PzgXCAcIFzhdNPxDPA8cDzxdOPxHPAscCzxhOPxLQAMcA0BlPPxLpGk8/EukaTz8S6RpQPxLnG1A/Eu8DwAHAA8dRPxHnAMcCwwLHAFE/EcUC1QLFAcgAwwDIAVI/EcAI0QjAAtcCUj8bzw7VA1I/HcsQ1QNTPx3JEcIBywHCBFM/HccZxwtUPx3FG8UMVj8cwx3DDlY/HMEfwQ9YPz8PWg1CPzxeA0c/PGk/PmcwQT8BwQllMUE/xQhjMEU8xwhhMUU7yAlfNEE7ywldNUE6zAtZPzPMDlU/NM0QUT80zhVJPzfOPxfCQDvNPxjFOsw/GcU5zD8axTmAwIk/G8U4jz8YxjWTPxfFM5c/FcUjiAWZBYg/BcUfvz8BxR2/gxZBJsYav4cUQSfFGL+LEkEnxRe/jQ5HJMUVv5EMRyTFFL+TDkEnxgrBBb+VDUEoxQnDA7+XDEEoxQnDA7+XN8UIwwO/mTbFCMMCv5s1xgbDApPBscGTDsMixQbDApLDr8OSDcUhxQXDApPErcSTDMUhxQXDApLGq8aSDMUhxQTDApLIqciSC8UhxgPDApHKp8qRC8UixQLDApLLpcuSAMEHxSLFAsMCkc2jzZHDBsUixQHDA5DOo86PxQXFIsUBwwKRz6HPj8YExSLKA5DRn9GPxQTFI8kDj9Od04/FA8UjyASP1JvUj8YCxSPIA5LTmdOSxQLFI8cEmc2KwYrNmQDFAcUjxwSfyInBicifAMYAxSPGBabBiMOIwaYBzCPGBbDFsALLI8UGsMWwA8oixgavx68DySPFB6/HrwTII8UHrsmuBccjxQeuya4FxyPFB7+nBsUkxQe/pwXGJMUHv6cFxiTFCI3Cv4PCjQbFJcUIjsS+w44FxiXFCI/GucSPBcYlxQiPybTGjwXFJcVACJDLrsiQBcUlxQqQzKvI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"];
-const modes=['illustration','poster','pixel'];
+const modes=['illustration','poster','portrait','pixel'];
+let comparing=false,erasing=false,underpaint=null,uploadTicket=0;
 let style='illustration', sourceMonth=11, touched=false, cardPaths=null, variants={}, lastURL=null;
-const isSmooth=()=>style!=='pixel';
+const isSmooth=()=>style!=='pixel'||$('pixelSize').value==='1';
 const paper=()=>say('Illustration','Illustration');
-const nameOf=m=>m==='illustration'?paper():m==='poster'?say('Poster','Affiche'):say('Pixel art','Pixel art');
-const ranges=['light','contrast','zoom','panX','panY'];
+const nameOf=m=>m==='portrait'?'Portrait':m==='illustration'?paper():m==='poster'?say('Poster','Affiche'):say('Pixel art','Pixel art');
+const ranges=['light','contrast','zoom','panX','panY','detailLevel','fade'];
 // The prompt is a text-only aid. It never reads photos or writes to the card editor.
 function imagePromptText(subject,mode,inks,forPrint,reveal){
  const scene=subject.trim()||say('[Describe your scene]','[Décris ton paysage]');
@@ -863,12 +1227,14 @@ function imagePromptText(subject,mode,inks,forPrint,reveal){
                     'Crée une illustration ludique en aplats avec des contours lisses et des silhouettes nettes. Les formes doivent rester lisibles sur une grille de 168 × 176 points.'),
    poster:say('Create a bold travel poster with strong silhouettes, geometric forms and four distinct levels of light and shade. Design for a 168 × 176 sampling grid.',
              'Compose une affiche de voyage avec des silhouettes fortes, des formes géométriques et quatre niveaux de luminosité distincts. Vise une lecture claire sur une grille de 168 × 176 points.'),
+   portrait:say('Draw a close-up portrait in four flat tones. Center the eyes and face, with a plain background. Keep the highlights and shadows distinct on a 168 × 176 grid.',
+                'Dessine un portrait en gros plan avec quatre tons en aplats. Centre les yeux et le visage sur un fond uni. Sépare les ombres et les lumières sur une grille de 168 × 176 points.'),
    pixel:say('Draw crisp pixel art on a 42 × 44 grid of square pixels. Group pixels into chunky shapes, with clean stepped edges and no dithering or smoothing.',
              'Crée un dessin en pixel art sur une grille de 42 × 44 pixels carrés. Regroupe les pixels en formes compactes aux contours en escalier, sans tramage ni lissage.')
  };
  const lines=[
    say('Create one image of this scene. ','Crée une seule image de cette scène. ')+scene,
-   look[mode],
+   look[mode].replace('42 × 44',$('pixelSize').value==='1'?'84 × 88':'42 × 44'),
    say('Use a nearly square portrait format, 21:22, for an 84 × 88 mm card. Fill the image to every edge. The frame hides 3 mm on the left and right. Keep the main subject and key details inside the central 84% of the image.',
        'Adopte un format vertical presque carré de 21:22 pour une carte de 84 × 88 mm. Prolonge le décor jusqu’aux bords. Le cadre masque 3 mm à gauche et à droite. Garde le sujet principal et les détails importants à au moins 8 % de chaque bord.')
  ];
@@ -949,27 +1315,83 @@ function pixelMap(p){
     return bins[Math.max(0,Math.min(3,Math.floor((inv?255-t:t)/64)))];
  });
 }
+// A fixed slot always means the same filament, even if it isn't the darkest.
+// In color mode choose one distinct spool for each photo ink, minimizing total
+// color error across the four regions rather than mapping two to the same slot.
+const sepia=['#FFF2DA','#C69766','#795849','#281F23'];
+const sampleRGB=hex=>[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16));
+function lightness(hex){
+ const [r,g,b]=sampleRGB(hex).map(v=>v/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+ return .2126*r+.7152*g+.0722*b;
+}
+function fitSpools(from,to){
+ const cost=from.map(h=>to.map(c=>{
+   const [r,g,b]=sampleRGB(h).map((v,j)=>v-sampleRGB(c)[j]);
+   return .30*r*r+.57*g*g+.13*b*b+35000*(Math.sqrt(lightness(h))-Math.sqrt(lightness(c)))**2;
+ }));
+ let best=Infinity,order;
+ function check(p,rest,sum){
+   if(sum>=best)return;
+   if(!rest.length){best=sum;order=p;return}
+   for(const i of rest)check([...p,i],rest.filter(k=>k!==i),sum+cost[p.length][i]);
+ }
+ check([],[0,1,2,3],0);
+ return order;
+}
+function finePixels(grid){
+ const out=new Uint8Array(grid.length),votes=new Uint8Array(4);
+ for(let y=0;y<176;y+=2)for(let x=0;x<168;x+=2){
+   const i=168*y+x;
+   votes.fill(0);
+   for(const j of [i,i+1,i+168,i+169])votes[grid[j]]++;
+   let best=grid[i];
+   for(let k=0;k<4;k++)if(votes[k]>votes[best])best=k;
+   out[i]=out[i+1]=out[i+168]=out[i+169]=best;
+ }
+ return out;
+}
 const importPalettes=new WeakMap();
+let groupCache=null;
+function groupsFor(p){
+ const key=['zoom','panX','panY','light','contrast','detailLevel','fade'].map(id=>$(id).value).join('/');
+ if(!groupCache||groupCache.photo!==photo||groupCache.key!==key){
+   const data=window.photoGroups(p,+$('light').value,+$('contrast').value,+$('detailLevel').value,+$('fade').value);
+   groupCache={photo,key,data};
+ }
+ return groupCache.data;
+}
 function makeVariants(){
+ const fine=$('pixelSize').value==='1';
  if(photo){
-   const p=sampler(photo,168,176);
+   const p=sampler(photo,168,176),light=+$('light').value,gain=+$('contrast').value,inv=$('invert').checked;
+   const level=+$('detailLevel').value,fade=+$('fade').value;
    if($('preserveColors').checked){
-     variants=window.sceneColors(p,+$('light').value,+$('contrast').value,$('invert').checked,importPalettes.get(photo)||colors);
-     return;
+     variants=window.sceneColors(p,light,gain,inv,importPalettes.get(photo)||colors,level);
+   }else{
+     const tone=m=>window.styleMap(p,m,light,gain,inv,level);
+     variants={illustration:tone('illustration'),poster:tone('poster'),pixel:pixelMap(sampler(photo,42,44))};
    }
-   const tone=m=>window.styleMap(p,m,+$('light').value,+$('contrast').value,$('invert').checked);
-   variants={illustration:tone('illustration'),poster:tone('poster'),pixel:pixelMap(sampler(photo,42,44))};
+   if($('separation').value==='color'){
+     const g=groupsFor(p),slots=fitSpools(g.colors,colors);
+     if(inv)slots.reverse();
+     variants.portrait=g.cells.map(i=>slots[i]);
+   }else variants.portrait=window.portraitGrid(p,light,gain,colors,level,fade,inv);
+   if(p.every((v,i)=>Math.abs(v-p[i%4])<4))
+     for(const a of Object.values(variants))a.fill(a[0]);
  }else{
    const illustration=originalGrid(sourceMonth);
    const rgb=new Uint8ClampedArray(168*176*4),flat=[[30,175,171,255],[248,241,220,255],[255,165,32,255],[19,56,71,255]];
    illustration.forEach((n,i)=>rgb.set(flat[n],i*4));
-   variants={illustration,poster:window.styleMap(rgb,'poster',0,115,false),pixel:presetPixels(sourceMonth)};
+   variants={illustration,poster:window.styleMap(rgb,'poster',0,115,false),pixel:presetPixels(sourceMonth),
+     portrait:window.portraitGrid(rgb,0,115,colors,+$('detailLevel').value)};
  }
+ if(fine)variants.pixel=finePixels(variants.illustration);
 }
 function pickGrid(){
- cells=variants[style].slice();cardPaths=lastURL=null;touched=false;
+ cells=variants[style].slice();cardPaths=lastURL=null;touched=false;underpaint=null;
  scene=photo?12:sourceMonth;
 }
+
 function drawThumbnail(canvas,grid){
  const w=grid.length===1848?42:168,h=grid.length/w;
  if(canvas.width!==w){canvas.width=w;canvas.height=h}
@@ -1005,105 +1427,165 @@ function drawPixels(){
  }
  lastURL=null;
  $('undo').disabled=!historyList.length;
- const miss=!cells.includes(3)||(smooth&&!getPaths()[3]);
- $('export').disabled=tab==='card'&&miss;
- if(tab==='card'&&miss)message(say('Paint a spot with color 4 away from the corners for the top layer.','Ajoute une touche de couleur 4 loin des coins pour la couche supérieure.'),true);
+ const uniform=!cells.some(k=>k!==cells[0]);
+ const miss=uniform||!cells.includes(3)||(smooth&&!getPaths()[3]);
+ $('export').disabled=tab==='card'&&(miss||loading);
+ if(tab==='card'&&uniform)message(say('One solid color. Add a contrasting shape or adjust the photo.','Une seule couleur. Ajoute une forme contrastée ou ajuste la photo.'),true);
+ else if(tab==='card'&&miss)message(say('Paint a spot with color 4 away from the corners for the top layer.','Ajoute une touche de couleur 4 loin des coins pour la couche supérieure.'),true);
  else if($('note').className==='error')message();
 }
 function sizeHint(){
- if(touched)return say('You have painted on this card. Changing style restores the source. Undo brings back your edits.','Tu as retouché cette carte. Changer de style repart de la source. Annuler récupère tes retouches.');
+ if(touched)return say('Brush edits are active. Restore the source to adjust the photo, or use Undo.','Retouches en cours. Rétablis la carte pour ajuster la photo ou utilise Annuler.');
+ if(style==='portrait')return say('Center the face and try Sepia or your own spools. The crop matters most around the eyes.','Centre le visage et essaie Sépia ou tes propres bobines. Le cadrage fait la différence autour des yeux.');
  if(style==='illustration')return say('Soft shapes and broad areas of color. Try a simple subject against a plain background.','Formes douces et grands aplats. Essaie un sujet simple sur un fond uni.');
  if(style==='poster')return say('Bold light and shade. Try a skyline or a portrait with strong contrast.','Des ombres et des lumières tranchées. Essaie un paysage urbain ou un portrait contrasté.');
- return say('42 × 44 squares. Pick a brush to edit individual 2 mm pixels.','42 × 44 cases. Utilise un pinceau pour modifier les pixels de 2 mm.');
+ return isSmooth()?say('84 × 88 pixels. The 1 mm blocks have slightly rounded corners.','84 × 88 pixels. Les angles des blocs de 1 mm sont légèrement arrondis.'):say('42 × 44 square pixels. Paint one 2 mm block at a time.','42 × 44 pixels carrés. Peins un bloc de 2 mm à la fois.');
 }
+let previousPx='2',previousMethod='tones',loading=false;
 function controls(){
+ previousPx=$('pixelSize').value;previousMethod=$('separation').value;
  thumbnails();
+ const portrait=style==='portrait',px=style==='pixel';
+ $('refine').hidden=px||touched||(!photo&&!portrait);
+ $('pixelChoice').hidden=!px||touched;
  $('photoTools').hidden=!photo||touched;
+ $('toneChoice').hidden=$('fadeRow').hidden=!portrait;
+ $('preserveFlag').hidden=portrait;
+ $('strength').textContent=say(['Simple','Balanced','Fine'],['Simplifié','Équilibré','Fin'])[+$('detailLevel').value];
+ $('detailLevel').setAttribute('aria-valuetext',$('strength').textContent);
+ $('fadeVal').value=$('fade').value+' %';
+ $('levelTip').textContent=say(['Larger shapes, fewer tiny regions.','A good starting point for a 0.4 mm nozzle.','Check small features in the slicer before printing.'],['Des formes plus larges et moins de petits îlots.','Un bon point de départ pour une buse de 0,4 mm.','Vérifie les petits détails dans le trancheur avant d’imprimer.'])[+$('detailLevel').value];
+ $('mapTip').textContent=portrait?say('Soften the edges around a centered subject. Compare the photo and the card with the slider.','Simplifie les bords autour du sujet centré. Compare la photo à la carte avec le curseur.'):say('For flat artwork, set the spools before importing to preserve the original color regions.','Pour un dessin en aplats, règle les bobines avant l’import pour conserver les zones de couleur.');
  $('resetImage').hidden=!touched;
  $('hint').textContent=sizeHint();
+ $('penWidth').hidden=px;
+ $('paintHint').textContent=erasing?say('Brush over your edits to recover the original design.','Passe sur tes retouches pour retrouver le dessin de départ.'):say('Choose a brush color and draw on the card.','Choisis une couleur et dessine sur la carte.');
  $('piece').textContent=isSmooth()?say('Edit card','Modifier la carte'):say('Pixel editor','Dessin pixel');
 }
 function remember(preserve=$('preserveColors').checked){
- historyList.push({preserve,cells:cells.slice(),scene,month,sourceMonth,style,photo,touched,adjust:ranges.map(id=>$(id).value),inv:$('invert').checked});
+ historyList.push({preserve,cells:cells.slice(),scene,month,sourceMonth,style,photo,touched,underpaint,colors:colors.slice(),paletteIndex,
+   adjust:ranges.map(id=>$(id).value),inv:$('invert').checked,px:$('pixelSize').value,method:$('separation').value});
  if(historyList.length>14)historyList.shift();
 }
 function pending(){scene=12;$('preset').value='12';message()}
 function repaint(x,y){
- const box=$('pixels').getBoundingClientRect(),smooth=isSmooth(),w=smooth?168:42,h=smooth?176:44;
+ const box=$('pixels').getBoundingClientRect(),block=style==='pixel'?(isSmooth()?2:4):1;
+ const w=168/block,h=176/block;
  let i=Math.floor(w*(x-box.left)/box.width),j=Math.floor(h*(y-box.top)/box.height);
  if(i<0||i>=w||j<0||j>=h){prev=null;return}
  let [u,v]=prev||[i,j],n=Math.max(Math.abs(i-u),Math.abs(j-v),1);
- const r=smooth?Number($('penWidth').value):0;
+ const r=block===1?Number($('penWidth').value):0;
+ const pitch=block===2?2:1;
  for(let k=1;k<=n;k++){
   const px=Math.round(u+(i-u)*k/n),py=Math.round(v+(j-v)*k/n);
   for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
    if(dx*dx+dy*dy>r*r||py+dy<0||py+dy>=h||px+dx<0||px+dx>=w)continue;
-   cells[(py+dy)*w+px+dx]=pen;
+   for(let a=0;a<pitch;a++)for(let b=0;b<pitch;b++){
+     const at=((py+dy)*pitch+a)*w*pitch+(px+dx)*pitch+b;
+     cells[at]=erasing?underpaint[at]:pen;
+   }
   }
  }
  prev=[i,j];cardPaths=null;
  if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;drawPixels()});
 }
-let paintFrame=0;
+let paintFrame=0, photoFrame=0;
 $('pixels').onpointerdown=e=>{
- if(drawing||e.button!==0)return;
- drawing=true;prev=null;remember();pending();touched=true;
+ if(drawing||e.button!==0||comparing||photoFrame||erasing&&!touched)return;
+ drawing=true;prev=null;remember();pending();
+ if(!touched)underpaint=cells.slice();
+ touched=true;
  $('pixels').setPointerCapture(e.pointerId);repaint(e.clientX,e.clientY);
 };
 $('pixels').onpointermove=e=>{if(drawing)repaint(e.clientX,e.clientY)};
 $('pixels').onlostpointercapture=$('pixels').onpointerup=$('pixels').onpointercancel=()=>{
- if(drawing){drawing=false;prev=null;controls();drawPixels()}
+ if(drawing){
+   drawing=false;prev=null;
+   if(erasing&&cells.every((c,i)=>c===variants[style][i])){pickGrid();$('preset').value=String(scene)}
+   controls();drawPixels();paletteHelp();
+ }
 };
 $('blank').onclick=()=>{
- remember();pending();touched=true;cells=new Uint8Array(isSmooth()?168*176:1848);cardPaths=null;
- pen=3;detail=true;render();
+ remember();pending();touched=true;cells=new Uint8Array(isSmooth()?168*176:1848);cardPaths=null;underpaint=cells.slice();
+ pen=3;erasing=comparing=false;detail=true;render();
 };
 $('undo').onclick=()=>{
  const last=historyList.pop();if(!last)return;
- ({cells,scene,month,sourceMonth,style,photo,touched}=last);
+ ({cells,scene,month,sourceMonth,style,photo,touched,underpaint,colors,paletteIndex}=last);
  ranges.forEach((id,i)=>$(id).value=last.adjust[i]);$('invert').checked=last.inv;$('preserveColors').checked=last.preserve;
- makeVariants();cardPaths=null;message();render();
+ $('separation').value=last.method;$('pixelSize').value=last.px;
+ erasing=comparing=false;makeVariants();cardPaths=null;message();render();
 };
 $('preset').onchange=e=>{
  const i=+e.target.value;if(i>=12)return;
- remember();month=sourceMonth=i;photo=null;makeVariants();pickGrid();message();render();
+ remember();uploadTicket++;loading=false;month=sourceMonth=i;photo=null;groupCache=null;comparing=erasing=false;
+ makeVariants();pickGrid();message();render();
 };
 all('[data-mode]').forEach(el=>el.onclick=()=>{
  if(style===el.dataset.mode)return;
- remember();style=el.dataset.mode;pickGrid();detail=true;message();render();
+ remember();style=el.dataset.mode;erasing=false;pickGrid();detail=true;message();render();
 });
-$('resetImage').onclick=()=>{remember();pickGrid();message();render()};
+$('resetImage').onclick=()=>{remember();erasing=false;pickGrid();message();render()};
 function mapPhoto(){
- if(!photo||touched)return;
- makeVariants();pickGrid();pending();controls();preview();
+ if(touched)return;
+ makeVariants();pickGrid();
+ if(photo)pending();
+ controls();preview();paletteHelp();refreshPrompt();
 }
 $('upload').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
+ const ticket=++uploadTicket;
+ loading=true;if(tab==='card')$('export').disabled=true;
+ message(say('Loading image…','Chargement de l’image…'));
  try{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024)throw Error('format');
   const bmp=await createImageBitmap(file);
+  if(ticket!==uploadTicket){bmp.close();return}
   const a=document.createElement('canvas'),s=Math.min(1,1280/Math.max(bmp.width,bmp.height));
   a.width=Math.max(1,Math.round(bmp.width*s));a.height=Math.max(1,Math.round(bmp.height*s));
   const c=a.getContext('2d');c.fillStyle='white';c.fillRect(0,0,a.width,a.height);c.imageSmoothingQuality='high';
   c.drawImage(bmp,0,0,a.width,a.height);bmp.close();
-  remember();photo=a;importPalettes.set(a,colors.slice());detail=true;
+  remember();photo=a;importPalettes.set(a,colors.slice());detail=true;erasing=comparing=false;
   ranges.forEach(id=>$(id).value=$(id).defaultValue);$('invert').checked=false;$('preserveColors').checked=true;
   makeVariants();pickGrid();message();render();
- }catch{message(say('Choose a PNG, JPEG or WebP image under 16 MB.','Choisis une image PNG, JPEG ou WebP de moins de 16 Mo.'),true)}
+ }catch{
+   if(ticket!==uploadTicket)return;
+   loading=false;drawPixels();
+   message(say('Choose a PNG, JPEG or WebP image under 16 MB.','Choisis une image PNG, JPEG ou WebP de moins de 16 Mo.'),true);
+ }finally{
+   if(ticket===uploadTicket&&loading){loading=false;drawPixels()}
+ }
 };
-let photoFrame=0;
 $('preserveColors').onchange=e=>{
  if(!photo||touched)return;
- if(photoFrame){cancelAnimationFrame(photoFrame);photoFrame=0}
- remember(!e.target.checked);
- mapPhoto();
+ remember(!e.target.checked);mapPhoto();
+};
+for(const id of ['separation','pixelSize'])$(id).onchange=()=>{
+ remember();
+ const last=historyList[historyList.length-1];last.px=previousPx;last.method=previousMethod;
+ mapPhoto();render();
 };
 for(const id of [...ranges,'invert']){
- $(id).oninput=()=>{if(!photoFrame)photoFrame=requestAnimationFrame(()=>{photoFrame=0;mapPhoto()})};
+ $(id).oninput=()=>{
+   $('export').disabled=true;
+   if(!photoFrame)photoFrame=requestAnimationFrame(()=>{photoFrame=0;mapPhoto()});
+ };
  $(id).onchange=()=>{if(photoFrame){cancelAnimationFrame(photoFrame);photoFrame=0;mapPhoto()}};
 }
 $('center').onclick=()=>{for(const id of ['zoom','panX','panY'])$(id).value=$(id).defaultValue;mapPhoto()};
+function compareView(){
+ if(!photo||!detail||tab!=='card')comparing=false;
+ $('compare').hidden=!photo||tab!=='card';
+ $('compare').setAttribute('aria-pressed',String(comparing));
+ $('reference').hidden=$('splitRow').hidden=!comparing;
+ $('pixels').style.pointerEvents=comparing?'none':'';
+ if(!comparing)return;
+ const c=$('original').getContext('2d'),p=c.createImageData(840,880);
+ p.data.set(sampler(photo,840,880));c.putImageData(p,0,0);$('split').oninput();
+}
+$('split').oninput=()=>$('reference').style.setProperty('--cut',$('split').value+'%');
+$('compare').onclick=()=>{detail=true;comparing=!comparing;preview()};
 makeVariants();pickGrid();
 
 function assembled(){
@@ -1122,10 +1604,11 @@ function assembled(){
  $('calendar').innerHTML=s+'</g>';
 }
 function preview(){
- $('whole').setAttribute('aria-pressed',String(!detail));$('piece').setAttribute('aria-pressed',String(detail));
+ compareView();
+ $('whole').setAttribute('aria-pressed',String(!detail));$('piece').setAttribute('aria-pressed',String(detail&&!comparing));
  $('piece').textContent=tab==='card'?(isSmooth()?say('Edit card','Modifier la carte'):say('Pixel editor','Dessin pixel')):say('Part only','Pièce seule');
  $('calendar').hidden=detail;$('calendar').toggleAttribute('hidden',detail);$('scale').hidden=detail;
- $('pixels').hidden=!(detail&&tab==='card');$('caption').hidden=!detail;
+ $('pixels').hidden=!(detail&&tab==='card');$('caption').hidden=!detail||comparing;
  $('solo').toggleAttribute('hidden',!(detail&&tab!=='card'));
  drawPixels();
  if(!detail){assembled();return}
@@ -1141,16 +1624,82 @@ function choices(){
  $('choices').innerHTML=items.map((name,i)=>'<button aria-pressed="'+(i===(h?head:front))+'"><svg aria-hidden="true" viewBox="'+(h?'28 -1 43 20':'111 5 78 35')+'" style="overflow:hidden">'+(h?headSvg(i):colorize(assets.front[i]))+'</svg>'+name+'</button>').join('');
  [...$('choices').children].forEach((el,i)=>el.onclick=()=>{if(h)head=i;else front=i;message();choices();preview()});
 }
-function palette(){
- $('brushes').innerHTML=colors.map((s,i)=>'<button aria-label="'+say('Paint','Pinceau')+' '+(i+1)+'" style="background:'+s+'" aria-pressed="'+(i===pen)+'"></button>').join('');
- [...$('brushes').children].forEach((b,i)=>b.onclick=()=>{pen=i;detail=true;message();palette();preview()});
- $('palette').innerHTML=(tab==='head'?[plastic]:colors).map((s,i)=>'<label class="swatch"><span>'+(i+1)+'</span><input type="color" aria-label="'+say('Filament','Bobine')+' '+(i+1)+'" value="'+s+'"></label>').join('');
- all('#palette input').forEach((b,i)=>b.oninput=()=>{
-   const c=b.value.toUpperCase();
-   if(tab==='head')plastic=c;else{colors[i]=c;paletteIndex=4;$('scheme').value='4';$('brushes').children[i].style.background=c}
-   message();if(tab==='card')thumbnails();refreshPrompt();choices();preview();
- });
+const stockKey='lbl.studio.four-spools.v1';
+const swatches=[
+ ['#FAFAF5','White','Blanc'],['#F8F1DC','Ivory','Ivoire'],['#C69766','Sand','Sable'],
+ ['#795849','Brown','Brun'],['#281F23','Espresso','Café'],['#15181C','Black','Noir'],
+ ['#62666A','Charcoal','Anthracite'],['#A9ACB0','Silver','Argent'],['#133847','Navy','Marine'],
+ ['#2872C8','Blue','Bleu'],['#8BCDEA','Sky','Ciel'],['#1EAFAB','Teal','Turquoise'],
+ ['#B4E7DB','Mint','Menthe'],['#278351','Green','Vert'],['#90B74F','Lime','Lime'],
+ ['#F5D435','Yellow','Jaune'],['#FFA520','Orange','Orange'],['#DE3C32','Red','Rouge'],
+ ['#BB497A','Berry','Framboise'],['#EEA7BA','Pink','Rose'],['#8450A6','Purple','Violet'],
+ ['#BBA2DC','Lilac','Lilas']
+];
+function savedSpools(){
+ try{
+   const c=JSON.parse(localStorage.getItem(stockKey));
+   if(Array.isArray(c)&&c.length===4&&c.every(v=>typeof v==='string'&&/^#[A-Fa-f0-9]{6}$/.test(v)))return c.map(h=>h.toUpperCase());
+ }catch{}
+ return null;
 }
+function stockView(){
+ const c=savedSpools();
+ $('stockLoad').disabled=!c;
+ $('stockChips').replaceChildren(...(c||[]).map(h=>{
+   const i=document.createElement('i');i.style.backgroundColor=h;return i;
+ }));
+ $('stockLoad').title=c?c.join(' · '):say('Save your four colors first.','Mémorise tes quatre couleurs d’abord.');
+}
+function paletteHelp(){
+ const card=tab==='card',portrait=card&&style==='portrait',h=tab==='head';
+ $('photoPalette').hidden=!card||!photo;
+ $('photoPalette').disabled=touched;
+ $('warm').hidden=!card;
+ $('inkActions').hidden=$('spools').hidden=$('paletteHelp').hidden=h;
+ $('paletteHelp').textContent=touched&&card?say('Paint locks each region to its slot. Restore the unpainted card to remap the photo.','Les retouches fixent les zones à leur bobine. Rétablis la carte sans retouches pour réattribuer les couleurs.'):
+  portrait&&(!photo||$('separation').value==='tones')?say('Light and shadow follow your spool brightness in any order. Slot 1 forms the base and slot 4 prints last.','Les tons suivent la luminosité de tes bobines, quel que soit leur ordre. La bobine 1 forme la base, la 4 termine la carte.'):
+  portrait?say('Each photo color is matched to a different spool. Use From photo to replace all four colors with suggestions.','Chaque teinte est associée à une bobine différente. « Depuis la photo » remplace les quatre couleurs par une suggestion.'):
+  say('Choose common PLA colors or enter your own hex values. Slots are shared by the scene and faceplate.','Choisis des PLA courants ou saisis tes codes hexadécimaux. Le paysage et la façade partagent les mêmes bobines.');
+ const y=colors.map(c=>Math.sqrt(lightness(c))).sort((a,b)=>a-b);
+ const similar=y.some((x,i)=>i&&x-y[i-1]<.065);
+ $('contrastTip').hidden=h||!(new Set(colors).size<4||portrait&&similar);
+ $('contrastTip').textContent=new Set(colors).size<4?say('Two spools have the same color. Choose distinct shades to see all four tones.','Des bobines ont la même couleur. Choisis des teintes distinctes pour voir les quatre tons.'):say('Two spools have similar brightness. Try a lighter or darker filament for a clearer portrait.','Deux bobines ont une luminosité proche. Essaie une teinte plus claire ou plus foncée pour mieux distinguer les traits.');
+}
+function applyColors(list,index){
+ remember();
+ colors=list.slice();paletteIndex=index;
+ makeVariants();
+ if(!touched)pickGrid();
+ message();render();
+}
+function inkSlot(i,c){
+ if(!/^#[a-f0-9]{6}$/i.test(c)){palette();return}
+ if(tab==='head'){plastic=c.toUpperCase();message();palette();choices();preview();return}
+ const next=colors.slice();next[i]=c.toUpperCase();applyColors(next,4);
+}
+function palette(){
+ $('brushes').innerHTML=colors.map((s,i)=>'<button aria-label="'+say('Paint','Pinceau')+' '+(i+1)+'" style="background:'+s+'" aria-pressed="'+(!erasing&&i===pen)+'"></button>').join('');
+ [...$('brushes').children].forEach((b,i)=>b.onclick=()=>{pen=i;erasing=comparing=false;detail=true;message();palette();controls();preview()});
+ $('eraser').setAttribute('aria-pressed',String(erasing));
+ $('palette').innerHTML=(tab==='head'?[plastic]:colors).map((s,i)=>'<label class="swatch"><span>'+(i+1)+'</span><input type="color" aria-label="'+say('Filament','Bobine')+' '+(i+1)+'" value="'+s+'"></label>').join('');
+ all('#palette input').forEach((b,i)=>b.onchange=()=>inkSlot(i,b.value));
+ const names=swatches.map(([h,en,fr])=>say(en,fr));
+ $('spools').replaceChildren(...colors.map((hex,i)=>{
+   const label=say('Spool ','Bobine ')+(i+1);
+   const wrap=document.createElement('div'),entry=document.createElement('input'),select=document.createElement('select');
+   entry.type='text';entry.value=hex;entry.maxLength=7;entry.pattern='#?[a-fA-F0-9]{6}';entry.autocomplete='off';entry.spellcheck=false;
+   entry.setAttribute('aria-label',label+' · Hex');
+   entry.onchange=()=>inkSlot(i,'#'+entry.value.trim().replace(/^#/,''));
+   entry.onkeydown=e=>{if(e.key==='Enter')entry.blur()};
+   select.setAttribute('aria-label',label+' · PLA');
+   options(select,[say('Custom','Au choix'),...names],swatches.findIndex(([s])=>s===hex)+1);
+   select.onchange=()=>{if(+select.value)inkSlot(i,swatches[+select.value-1][0]);else entry.select()};
+   wrap.append(entry,select);return wrap;
+ }));
+ $('stockStatus').textContent='';
+ stockView();paletteHelp();
+}
+
 function render(){
  document.documentElement.lang=fr?'fr':'en';
  all('[data-fr]').forEach(n=>n.textContent=n.dataset[fr?'fr':'en']);
@@ -1160,7 +1709,7 @@ function render(){
  $('cardPanel').hidden=!isCard;$('fixedPanel').hidden=isCard;$('palOpts').hidden=isHead;
  $('title').textContent=isCard?say('Create a scene','Crée ton paysage'):isHead?say('Choose a print head','Choisis ta tête'):say('Make it yours','Compose ta façade');
  $('intro').textContent=isCard?say('Pick a month or import a photo. Choose a style, then use a brush to add the finishing touches.','Choisis un mois ou importe une photo. Compare les styles et peaufine les détails au pinceau.'):isHead?say('Three engraved designs fit the same slider. The pin and nozzle keep their original shape.','Trois gravures sur la même tête mobile. Le téton de guidage et la buse gardent leur forme.'):say('Pick a badge and four filaments. The wheel and clip mounts stay in place.','Choisis ton emblème et tes quatre filaments. Les fixations des cadrans et des clips restent en place.');
- $('paletteLabel').textContent=isHead?say('Head filament','Filament de la tête'):say('Spool order · Scene + faceplate','Ordre des bobines · Paysage et façade');
+ $('paletteLabel').textContent=isHead?say('Head filament','Filament de la tête'):say('Your 4 spools · Scene + faceplate','Tes 4 bobines · Paysage et façade');
  $('dimensions').textContent=isCard?'84 × 88 × 2.4 mm':isHead?'111 × 16.42 × 6.05 mm':'202 × 200 × 13.2 mm';
  $('changes').textContent=isHead?say('1 filament','1 filament'):say('4 filaments','4 filaments');
  $('advice').textContent=say('One part per download. Open as a project at 100% and check the preview before printing.','Un fichier par pièce. Ouvre le projet à 100 % et vérifie l’aperçu avant d’imprimer.');
@@ -1169,15 +1718,37 @@ function render(){
  $('exportLabel').textContent=say('Download ','Télécharger ')+(isCard?say('scene','le paysage'):isHead?say('head','la tête'):say('faceplate','la façade'))+' · 3MF';
  options($('preset'),[...months(),say('Custom','Personnalisé')],scene);$('preset').options[12].disabled=true;
  options($('dial'),months(),month);
- options($('scheme'),say(['Original palette','Coast','Forest','Lilac','Custom colors'],['Palette d’origine','Littoral','Forêt','Lilas','Couleurs personnalisées']),paletteIndex);$('scheme').options[4].disabled=true;
- if(isCard)controls();$('penWidth').hidden=!isSmooth();palette();refreshPrompt();choices();preview();
+ options($('scheme'),say(['Original palette','Coast','Forest','Lilac','Custom colors','Sepia','Photo palette'],['Palette d’origine','Littoral','Forêt','Lilas','Couleurs personnalisées','Sépia','Palette photo']),paletteIndex);$('scheme').options[4].disabled=true;$('scheme').options[6].disabled=true;
+ if(isCard)controls();$('penWidth').hidden=style==='pixel';palette();refreshPrompt();choices();preview();
 }
-$('scheme').onchange=e=>{paletteIndex=+e.target.value;colors=schemes[paletteIndex].slice();message();render()};
+$('stockSave').onclick=()=>{
+ try{
+   localStorage.setItem(stockKey,JSON.stringify(colors));stockView();
+   $('stockStatus').textContent=say('Four colors saved in this browser.','Quatre couleurs enregistrées dans ce navigateur.');
+ }catch{$('stockStatus').textContent=say('Local storage is unavailable. Keep your hex codes.','Stockage local indisponible. Conserve tes codes de couleur.')}
+};
+$('stockLoad').onclick=()=>{const c=savedSpools();if(c)applyColors(c,4);else stockView()};
+$('warm').onclick=()=>{
+ if(!touched&&tab==='card'){
+   remember();style='portrait';$('separation').value='tones';colors=sepia.slice();paletteIndex=5;
+   makeVariants();pickGrid();detail=true;message();render();
+ }else applyColors(sepia,5);
+};
+$('photoPalette').onclick=()=>{
+ if(!photo||touched)return;
+ const g=groupsFor(sampler(photo,168,176));
+ if(new Set(g.colors).size<2){message(say('Use a photo with more contrast.','Choisis une photo plus contrastée.'),true);return}
+ remember();colors=g.colors.slice();paletteIndex=6;style='portrait';$('separation').value='color';$('invert').checked=false;
+ makeVariants();pickGrid();detail=true;message();render();
+};
+$('eraser').onclick=()=>{erasing=!erasing;comparing=false;detail=true;palette();controls();preview()};
+$('scheme').onchange=e=>{const i=+e.target.value;applyColors(i===5?sepia:schemes[i],i)};
 $('day').oninput=assembled;$('dial').onchange=e=>{month=+e.target.value;assembled()};
-$('restore').onclick=()=>{if(tab==='head')plastic=defaults[2];else{paletteIndex=0;colors=defaults.slice()}message();render()};
+$('restore').onclick=()=>{if(tab==='head'){plastic=defaults[2];message();render()}else applyColors(defaults,0)};
 $('lang').onclick=()=>{fr=!fr;message();render()};
-$('whole').onclick=()=>{detail=false;preview()};$('piece').onclick=()=>{detail=true;preview()};
+$('whole').onclick=()=>{detail=false;preview()};$('piece').onclick=()=>{detail=true;comparing=false;preview()};
 all('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;detail=false;message();render()});
+
 function makeHead(){
  const p=assets.cartridges[head], b=Uint8Array.from(atob(p.bytes),v=>v.charCodeAt(0));
  for(const pos of p.offsets[0])for(let j=0;j<7;j++)b[pos+j]=plastic.charCodeAt(j);
@@ -1186,9 +1757,10 @@ function makeHead(){
  const dv=new DataView(b.buffer);for(const i of p.crc)dv.setUint32(i,(crc^0xffffffff)>>>0,true);return b;
 }
 $('export').onclick=()=>{
+ if($('export').disabled||photoFrame)return;
  try{
  const bytes=tab==='head'?makeHead():tab==='face'?window.makeFace(front,colors):window.makeCard(cells,colors,isSmooth());
- const name=tab==='head'?'Head_'+['Classic','Rocket','Sun'][head]:tab==='face'?'Faceplate_'+badges[front][0]:({illustration:'Illustration',poster:'Poster',pixel:'Pixel'})[style]+'_card_'+(scene===12?'custom':String(scene+1).padStart(2,'0'));
+ const name=tab==='head'?'Head_'+['Classic','Rocket','Sun'][head]:tab==='face'?'Faceplate_'+badges[front][0]:({illustration:'Illustration',poster:'Poster',portrait:'Portrait',pixel:isSmooth()?'Pixel_1mm':'Pixel'})[style]+'_card_'+(scene===12?'custom':String(scene+1).padStart(2,'0'));
  const url=URL.createObjectURL(new Blob([bytes],{type:'model/3mf'})),link=document.createElement('a');
  link.href=url;link.download='LBL_'+name+'.3mf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  message(say('Project generated','Projet généré')+' · '+link.download);
