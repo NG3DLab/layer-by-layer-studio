@@ -59,6 +59,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 #upload{background:var(--mint);color:white;border:1px solid var(--mint)}
 #upload:hover{background:var(--ink)}
 #photoTools{padding:0 0 6px}
+.photoFlags{display:flex;flex-wrap:wrap;gap:2px 16px}#photoTools .photoFlags label{cursor:pointer}
 #photoTools label{padding:3px 0;font-weight:550}#photoTools label span{min-width:74px}
 #crop{padding:6px 11px;margin:7px 0;background:#e4eee6;border-radius:8px}
 #crop summary{cursor:pointer;font-size:13px;font-weight:650}#center{font-size:12px}
@@ -140,7 +141,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <label><span data-en="Horizontal" data-fr="Horizontal"></span><input id="panX" type="range" min="-100" max="100" value="0"></label>
 <label><span data-en="Vertical" data-fr="Vertical"></span><input id="panY" type="range" min="-100" max="100" value="0"></label>
 <button id="center" class="link" data-en="Reset crop" data-fr="Réinitialiser le cadrage"></button>
-</details><label><span data-fr="Luminosité" data-en="Brightness"></span><input id="light" type="range" min="-100" max="100" value="0"></label><label><span data-fr="Contraste" data-en="Contrast"></span><input id="contrast" type="range" min="40" max="240" value="115"></label><label><input type="checkbox" id="invert"><span data-en="Invert tones" data-fr="Inverser les tons"></span></label></div>
+</details><label><span data-fr="Luminosité" data-en="Brightness"></span><input id="light" type="range" min="-100" max="100" value="0"></label><label><span data-fr="Contraste" data-en="Contrast"></span><input id="contrast" type="range" min="40" max="240" value="115"></label><div class="photoFlags"><label><input type="checkbox" id="preserveColors" checked><span data-en="Preserve colors" data-fr="Préserver les couleurs"></span></label><label><input type="checkbox" id="invert"><span data-en="Invert tones" data-fr="Inverser les tons"></span></label></div><p class="small" data-en="Choose your spool colors before importing matching artwork. Uncheck Preserve colors to compare with the original conversion." data-fr="Si ton dessin reprend les couleurs de tes bobines, choisis-les avant l’import. Décoche Préserver les couleurs pour comparer avec la conversion d’origine."></p></div>
 <div class="actions"><div id="brushes"></div><select id="penWidth" aria-label="Brush / Pinceau"><option value="1" data-en="Fine" data-fr="Fin"></option><option value="2" selected data-en="Medium" data-fr="Moyen"></option><option value="4" data-en="Broad" data-fr="Large"></option></select><button id="undo" data-en="Undo" data-fr="Annuler"></button><button id="blank" data-en="Clear" data-fr="Effacer"></button></div>
 <p><button id="resetImage" class="link" hidden data-en="Restore unpainted card" data-fr="Revenir à la carte sans retouches"></button></p>
 </div>
@@ -643,6 +644,129 @@ const assets={"head":["<title>Classic \u00b7 04<\/title><g transform=\"translate
     }
   }
 
+  // When artwork already matches the spool colors, use its original
+  // separations. Use the entire image to decide, not an isolated highlight.
+  function flatColors(rgba,palette,light,slope) {
+    if (!palette || palette.length!==4) return null;
+    const rgb=palette.map(h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)));
+    const map=new Uint8Array(N);
+    let misses=0;
+    for (let i=0;i<N;i++) {
+      const p=i*4;
+      const r=rgba[p],g=rgba[p+1],b=rgba[p+2];
+      const delta=light+(slope-1.15)*(.26*r+.63*g+.11*b-128);
+      let min=Infinity,original=Infinity;
+      for (let k=0;k<4;k++) {
+        const a=r-rgb[k][0],u=g-rgb[k][1],v=b-rgb[k][2];
+        original=Math.min(original,a*a+u*u+v*v);
+        const dist=(a+delta)**2+(u+delta)**2+(v+delta)**2;
+        if (dist<min) {min=dist;map[i]=k}
+      }
+      if (original>28*28 && ++misses>N*.23) return null;
+    }
+    return map;
+  }
+  // Convert one imported photo at card resolution. The four indices keep
+  // their roles (cool, light, warm, shadow) when the user swaps filaments.
+  root.sceneColors = function sceneColors(rgba, brightness=0, contrast=115, invert=false, palette) {
+    if (!rgba || rgba.length !== 4*N) throw new RangeError('Expected a 168 x 176 RGBA image');
+    const light=clamp(+brightness,-100,100), slope=clamp(+contrast,40,240)/100;
+    const flat=flatColors(rgba,palette,light,slope);
+    const illustration=new Uint8Array(N),poster=new Uint8Array(N),work=new Uint8Array(N);
+    if (flat) {
+      illustration.set(flat);poster.set(flat);
+    } else {
+      separatePhoto(rgba,light,slope,illustration,poster,work);
+    }
+    tidy(poster,work,false);tidy(work,poster,false);merge(poster,10);
+    tidy(illustration,work,false);tidy(work,illustration,false);merge(illustration,14);
+    const pixel=pixelBlocks(illustration);
+    if (invert) for (const grid of [illustration,poster,pixel])
+      for (let i=0;i<grid.length;i++) grid[i]=inverse[grid[i]];
+    return {illustration,poster,pixel};
+  };
+  function separatePhoto(rgba,light,slope,illustration,poster,work) {
+    const src=new Uint8ClampedArray(4*N), tmp=new Uint8ClampedArray(4*N);
+    const noise=grain(rgba), soften=6600+noise*540000;
+    smooth(rgba,tmp,1,W,soften);
+    smooth(tmp,src,W,H,soften);
+    if (noise>.04) {smooth(src,tmp,W,H,soften);smooth(tmp,src,1,W,soften)}
+    const [shift,gain,cast]=exposure(src);
+    const y0=new Float32Array(N),area=new Float64Array((W+1)*(H+1));
+    for (let y=0;y<H;y++) {
+      let sum=0;
+      for (let x=0;x<W;x++) {
+        const i=y*W+x,p=i*4;
+        y0[i]=.26*src[p]+.63*src[p+1]+.11*src[p+2];
+        sum+=y0[i];
+        area[i+y+W+2]=sum+area[i+y+1];
+      }
+    }
+    for (let i=0;i<N;i++) {
+      const x=i%W,y=i/W|0,p=i*4;
+      const r=src[p]-.26*cast,g=src[p+1],b=src[p+2]+.26*cast;
+      const high=Math.max(r,g,b),chroma=high-Math.min(r,g,b);
+      const tone=128+light+slope*((y0[i]-128+shift)*gain);
+      const detail=y0[i]-local(area,x,y,4);
+      const warm=r-.68*g-.32*b;
+      const sun=warm>17 || (r-b>34 && r+14>g);
+      const color=sun?orange:teal;
+      // Reserve saturated reds and blues for the colored spools, even
+      // where their luminance falls in the same band as a nearby shadow.
+      const vivid=clamp((chroma-.24*high-7)/56,0,1);
+      const lifted=tone+vivid*(high-y0[i])*.56;
+      // Distinguish a cool shadow on a light surface from open sky.
+      const paleBlue=b>g+12 && g>r && chroma<.56*high;
+      const sky=b>r+32 && b>g+13 && high>194 && tone>147;
+      const lightLimit=sky ? 231 : paleBlue ? 103 : 151+clamp((chroma-.24*high)/25,0,1)*98;
+      const shadow=lifted+Math.min(0,detail*.46);
+      // Preserve dark lines between two lighter areas (a rim or reflection).
+      const ridge=tone<115 && (
+        (y>=5 && y<H-5 && Math.min(y0[i-5*W],y0[i+5*W])-y0[i]>17) ||
+        (x>=5 && x<W-5 && Math.min(y0[i-5],y0[i+5])-y0[i]>17));
+      const ink=ridge || (detail < -29 && tone<143 && vivid<.78);
+      const base=chroma<21 && tone>120?orange:color;
+      const accent=warm>.48*high && high>86 && tone>7 && tone<236;
+      const water=g>r+28 && g>b-9 && Math.abs(g-b)<22;
+      const dark=water ? 61 : (g>r+12 && g>b+12) ? 103 : 78;
+      const deep=shadow<dark || ink;
+      const sunlit=r>218 && g>175 && r-b>73 && g-b>48 && tone>153;
+      illustration[i]=sunlit || (accent&&!ridge) ? orange : deep ? navy : tone>lightLimit ? ivory : base;
+      const broad=y0[i]-local(area,x,y,10);
+      const level=tone+clamp(.6*broad,-27,24);
+      const shade=level+.34*vivid*(high-y0[i])<88 || (detail < -22 && tone < 165) || ridge;
+      poster[i]=sunlit ? orange : shade ? navy : level>183+vivid*58 ? ivory :
+        (level>142 && vivid<.42) || (paleBlue && !sky) ? orange : base;
+    }
+    // Dark keylines on the poster separate large neighboring flat fills.
+    tidy(poster,work,false);
+    for (let i=0;i<N;i++) {
+      const x=i%W,y=i/W|0;
+      let edge=false;
+      if (work[i]!==navy) {
+        for (let d=0;d<4;d++) {
+          const j=d===0?i-2:d===1?i+2:d===2?i-2*W:i+2*W;
+          if ((d===0&&x<2)||(d===1&&x>=W-2)||(d===2&&y<2)||(d===3&&y>=H-2)) continue;
+          if (work[j]!==navy && work[j]!==work[i] && y0[j]-y0[i]>42) {edge=true;break}
+        }
+      }
+      poster[i]=edge?navy:work[i];
+    }
+  }
+  function pixelBlocks(illustration) {
+    // Vote over the sixteen fine samples in each 2 mm pixel, keeping
+    // shapes from the illustration instead of thresholding a blurred RGB.
+    const pixel=new Uint8Array(42*44),votes=new Uint8Array(4);
+    for (let j=0;j<pixel.length;j++) {
+      const at=(j%42)*4+(j/42|0)*4*W;
+      votes.fill(0);
+      for (let y=0;y<4;y++) for (let x=0;x<4;x++) votes[illustration[at+y*W+x]]++;
+      let best=illustration[at+W+1];
+      for (let k=0;k<4;k++) if (votes[k]>votes[best]) best=k;
+      pixel[j]=best;
+    }
+    return pixel;
+  }
   root.styleMap = function styleMap(rgba, style = 'illustration', brightness = 0, contrast = 115, invert = false) {
     if (!rgba || rgba.length !== 4 * N) throw new RangeError('Expected a 168 x 176 RGBA image');
     if (style !== 'illustration' && style !== 'poster') throw new RangeError('Unknown photo style');
@@ -825,9 +949,14 @@ function pixelMap(p){
     return bins[Math.max(0,Math.min(3,Math.floor((inv?255-t:t)/64)))];
  });
 }
+const importPalettes=new WeakMap();
 function makeVariants(){
  if(photo){
    const p=sampler(photo,168,176);
+   if($('preserveColors').checked){
+     variants=window.sceneColors(p,+$('light').value,+$('contrast').value,$('invert').checked,importPalettes.get(photo)||colors);
+     return;
+   }
    const tone=m=>window.styleMap(p,m,+$('light').value,+$('contrast').value,$('invert').checked);
    variants={illustration:tone('illustration'),poster:tone('poster'),pixel:pixelMap(sampler(photo,42,44))};
  }else{
@@ -894,8 +1023,8 @@ function controls(){
  $('hint').textContent=sizeHint();
  $('piece').textContent=isSmooth()?say('Edit card','Modifier la carte'):say('Pixel editor','Dessin pixel');
 }
-function remember(){
- historyList.push({cells:cells.slice(),scene,month,sourceMonth,style,photo,touched,adjust:ranges.map(id=>$(id).value),inv:$('invert').checked});
+function remember(preserve=$('preserveColors').checked){
+ historyList.push({preserve,cells:cells.slice(),scene,month,sourceMonth,style,photo,touched,adjust:ranges.map(id=>$(id).value),inv:$('invert').checked});
  if(historyList.length>14)historyList.shift();
 }
 function pending(){scene=12;$('preset').value='12';message()}
@@ -932,7 +1061,7 @@ $('blank').onclick=()=>{
 $('undo').onclick=()=>{
  const last=historyList.pop();if(!last)return;
  ({cells,scene,month,sourceMonth,style,photo,touched}=last);
- ranges.forEach((id,i)=>$(id).value=last.adjust[i]);$('invert').checked=last.inv;
+ ranges.forEach((id,i)=>$(id).value=last.adjust[i]);$('invert').checked=last.inv;$('preserveColors').checked=last.preserve;
  makeVariants();cardPaths=null;message();render();
 };
 $('preset').onchange=e=>{
@@ -958,12 +1087,18 @@ $('file').onchange=async e=>{
   a.width=Math.max(1,Math.round(bmp.width*s));a.height=Math.max(1,Math.round(bmp.height*s));
   const c=a.getContext('2d');c.fillStyle='white';c.fillRect(0,0,a.width,a.height);c.imageSmoothingQuality='high';
   c.drawImage(bmp,0,0,a.width,a.height);bmp.close();
-  remember();photo=a;detail=true;
-  ranges.forEach(id=>$(id).value=$(id).defaultValue);$('invert').checked=false;
+  remember();photo=a;importPalettes.set(a,colors.slice());detail=true;
+  ranges.forEach(id=>$(id).value=$(id).defaultValue);$('invert').checked=false;$('preserveColors').checked=true;
   makeVariants();pickGrid();message();render();
  }catch{message(say('Choose a PNG, JPEG or WebP image under 16 MB.','Choisis une image PNG, JPEG ou WebP de moins de 16 Mo.'),true)}
 };
 let photoFrame=0;
+$('preserveColors').onchange=e=>{
+ if(!photo||touched)return;
+ if(photoFrame){cancelAnimationFrame(photoFrame);photoFrame=0}
+ remember(!e.target.checked);
+ mapPhoto();
+};
 for(const id of [...ranges,'invert']){
  $(id).oninput=()=>{if(!photoFrame)photoFrame=requestAnimationFrame(()=>{photoFrame=0;mapPhoto()})};
  $(id).onchange=()=>{if(photoFrame){cancelAnimationFrame(photoFrame);photoFrame=0;mapPhoto()}};
